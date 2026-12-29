@@ -123,7 +123,8 @@ over `src/`, `__tests__/`, `web/__tests__/` and `package.json`). A new ast-grep 
 7. Never skip, weaken or delete a test to make a run pass.
 8. A browser spec looks for a message of the bar with `barSays` (`web/__tests__/settings-desk-parts.ts`), never on the
    whole page: the panel may say the same words a moment later. After a change of address it waits for what it needs on
-   the new page before it calls `.element()`. A spec that needs a finger instead of a mouse is a `*.touch.test.tsx`: it
+   the new page before it calls `.element()`, and before it lets a held answer through: the address changes before the
+   page does. A spec that needs a finger instead of a mouse is a `*.touch.test.tsx`: it
    runs in a browser of its own, because Chromium on Linux does not get its mouse back.
 
 ## How to add a kind of source

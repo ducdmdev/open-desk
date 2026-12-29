@@ -551,7 +551,8 @@ describe('a stale save of the pages all projects share', () => {
     await expect.element(testId('tracking-rule-note')).toHaveValue('Infrastructure work');
     await barButton('Save mine').click();
 
-    await expect.poll(() => desk.writes().at(-1)?.body).toMatchObject({ revision: 'rules-2', closeTickets: false });
+    const saved = () => desk.writes().filter((write) => write.method === 'PUT');
+    await expect.poll(() => saved().at(-1)?.body).toMatchObject({ revision: 'rules-2', closeTickets: false });
   });
 
   test('release tracking drops what was typed only when told to', async () => {

@@ -542,7 +542,13 @@ describe('Settings › Ignore rules › started from a ticket', () => {
         await standsOn('Privacy');
       },
     ],
-    ['closed the form', async () => await button('Cancel').click()],
+    [
+      'closed the form',
+      async () => {
+        await button('Cancel').click();
+        await expect.poll(() => create().query()).toBeNull();
+      },
+    ],
   ])('says in the bar that the rule was not added, once the reader %s', async (_how, leave) => {
     const desk = await open({}, FROM);
     await expect.element(answer()).toHaveTextContent('Would have dropped 128 of 1,628 errors.');
