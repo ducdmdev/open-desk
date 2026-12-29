@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.0](https://github.com/ducdmdev/open-desk/compare/v0.1.1...v0.2.0) (2026-12-29)
+
+
+### New
+
+* the demo takes errors of your own program ([#7](https://github.com/ducdmdev/open-desk/issues/7)) ([17e823c](https://github.com/ducdmdev/open-desk/commit/17e823c206a345e9b701ba03d0f7376a280f1371))
+
 ## [0.1.1](https://github.com/ducdmdev/open-desk/compare/v0.1.0...v0.1.1) (2026-12-29)
 
 

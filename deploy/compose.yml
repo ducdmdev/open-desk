@@ -43,7 +43,7 @@ x-desk-settings: &desk-settings
 services:
   check:
     <<: *service
-    image: ghcr.io/ducdmdev/open-desk-server:${DESK_VERSION:-0.1.1} # x-release-please-version
+    image: ghcr.io/ducdmdev/open-desk-server:${DESK_VERSION:-0.2.0} # x-release-please-version
     restart: 'no'
     command: ['bun', 'check.js']
     network_mode: none
@@ -159,7 +159,7 @@ services:
 
   server:
     <<: *service
-    image: ghcr.io/ducdmdev/open-desk-server:${DESK_VERSION:-0.1.1} # x-release-please-version
+    image: ghcr.io/ducdmdev/open-desk-server:${DESK_VERSION:-0.2.0} # x-release-please-version
     build:
       context: ..
       dockerfile: deploy/Dockerfile
@@ -180,7 +180,7 @@ services:
 
   web:
     <<: *service
-    image: ghcr.io/ducdmdev/open-desk-web:${DESK_VERSION:-0.1.1} # x-release-please-version
+    image: ghcr.io/ducdmdev/open-desk-web:${DESK_VERSION:-0.2.0} # x-release-please-version
     build:
       context: ..
       dockerfile: deploy/Dockerfile
@@ -195,7 +195,7 @@ services:
 
   entry:
     <<: *service
-    image: ghcr.io/ducdmdev/open-desk-entry:${DESK_VERSION:-0.1.1} # x-release-please-version
+    image: ghcr.io/ducdmdev/open-desk-entry:${DESK_VERSION:-0.2.0} # x-release-please-version
     build:
       context: ..
       dockerfile: deploy/Dockerfile

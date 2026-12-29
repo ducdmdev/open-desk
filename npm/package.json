@@ -1,6 +1,6 @@
 {
   "name": "open-desk",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "description": "Starts a demo of open-desk, a self-hosted ticket desk that follows each error until its fix is live.",
   "license": "MIT",
   "type": "module",
