@@ -14,6 +14,13 @@ Claude Code, Codex and other AI clients do most of the work in it, over MCP. You
 [Try it](#try-it-in-one-minute) · [Install](docs/install.md) · [Add your program](docs/adopt.md) ·
 [Connect your AI client](docs/mcp.md) · [Documents](#documents)
 
+| You want to | Run | You need | Your data |
+| --- | --- | --- | --- |
+| look around, or send it errors of your own program | [the demo](#try-it-in-one-minute) | Docker | is gone when you stop it |
+| use it alone on your computer | [an installation](docs/install.md) on `http://localhost:8080` | Docker, a GitHub app for the sign-in | stays |
+| use it with your team | [an installation](docs/install.md) on your server | the same, a host name, ports 80 and 443 | stays, with backup and restore |
+| change the code | [`task dev`](CONTRIBUTING.md) | Bun, Task, Node 22, Docker | is gone, unless you keep it |
+
 ## Try it in one minute
 
 You need Docker, nothing else:
@@ -32,6 +39,10 @@ curl -X POST http://localhost:5185/demo/release
 ```
 
 ![The ticket SHOP-5 waits for production, the fix is shipped with one command, and the ticket is closed: Fix live for 1 min](docs/images/release.gif)
+
+Then try it with your own program. The demo prints a `curl` line with an address and a token: run it, and the error is a
+ticket. Your program sends errors the same way, without an SDK of ours: one HTTP request
+([shell, Node, Python, browser](docs/http-push.md#examples)), or [OpenTelemetry](docs/otlp.md) if you have it.
 
 Let your AI client look around, too:
 
