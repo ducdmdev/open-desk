@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.1](https://github.com/ducdmdev/open-desk/compare/v0.1.0...v0.1.1) (2026-12-29)
+
+
+### Repaired
+
+* **web:** Settings opens also after a second click while the first one still loads ([#5](https://github.com/ducdmdev/open-desk/issues/5)) ([043c216](https://github.com/ducdmdev/open-desk/commit/043c21685122712e465f99e4782d6b8668337575))
+
 ## 0.1.0 (2026-12-29)
 
 
