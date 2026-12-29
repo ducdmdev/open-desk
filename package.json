@@ -8,12 +8,6 @@
     "node": ">=22",
     "bun": ">=1.2.0"
   },
-  "workspaces": {
-    "packages": [],
-    "catalog": {
-      "typescript": "5.9.2"
-    }
-  },
   "scripts": {
     "dev": "task dev",
     "dev:server": "task dev:server",
@@ -95,7 +89,7 @@
     "@opentelemetry/resources": "3.2.0",
     "@opentelemetry/sdk-logs": "3.2.0",
     "@opentelemetry/sdk-trace": "3.2.0",
-    "@pumped-fn/lite-lint": "0.1.0",
+    "@pumped-fn/lite-lint": "0.2.0",
     "@tailwindcss/vite": "4.2.1",
     "@testcontainers/postgresql": "11.7.2",
     "@types/bun": "1.3.8",

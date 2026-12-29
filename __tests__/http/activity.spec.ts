@@ -270,7 +270,9 @@ describe('GET /api/activity', () => {
       });
 
       expect(JSON.stringify((await world.get('', 'alice')).body)).toMatch(/pull\/74321/);
-      expect(JSON.stringify((await world.get('', 'outsider')).body)).not.toMatch(/74321/);
+      expect(JSON.stringify((await world.get('', 'outsider')).body)).not.toMatch(
+        /(?<![0-9a-f-])74321(?![0-9a-f-])|github\.com\/acme/,
+      );
     });
   });
 });
