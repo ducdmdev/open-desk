@@ -1,7 +1,7 @@
 name: open-desk-collector
 
 x-service: &service
-  image: ghcr.io/ducdmdev/open-desk-server:${DESK_VERSION:-0.1.1} # x-release-please-version
+  image: ghcr.io/ducdmdev/open-desk-server:${DESK_VERSION:-0.2.0} # x-release-please-version
   env_file: [collector.env]
   read_only: true
   cap_drop: [ALL]
