@@ -1,0 +1,16 @@
+services:
+  entry:
+    profiles: [built-in-entry]
+
+  check:
+    environment:
+      DESK_OWN_PROXY: 'true'
+
+  server:
+    ports:
+      - '127.0.0.1:${DESK_SERVER_PORT:-3600}:3600'
+
+  web:
+    networks: [app, outside]
+    ports:
+      - '127.0.0.1:${DESK_WEB_PORT:-3601}:3601'

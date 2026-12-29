@@ -1,0 +1,13 @@
+# yaml-language-server: $schema=../docs/project-file.schema.json
+# The smallest useful project: a key, a name and one source that takes errors over HTTP.
+# Apply it:  task project:apply -- examples/minimal.yaml --dry-run
+# Then make a token for the source under Settings, Online shop, Error sources.
+version: 1
+project:
+  key: SHOP
+  name: Online shop
+sources:
+  - key: shop-web
+    name: Shop web
+    kind: http
+    environment: production

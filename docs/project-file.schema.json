@@ -1,0 +1,758 @@
+{
+  "title": "Project file",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "version": {
+      "type": "number",
+      "const": 1,
+      "description": "The format of the file.",
+      "x-default": "none, always needed",
+      "x-limit": "1",
+      "examples": [
+        1
+      ]
+    },
+    "project": {
+      "type": "object",
+      "properties": {
+        "key": {
+          "type": "string",
+          "description": "Names the project and starts its ticket keys (SHOP-1). Permanent: a file with another key makes a new project.",
+          "x-default": "none, always needed",
+          "x-limit": "2 to 10 capital letters and digits, starting with a letter",
+          "pattern": "^[A-Z][A-Z0-9]{1,9}$",
+          "examples": [
+            "SHOP"
+          ]
+        },
+        "name": {
+          "description": "What people see. Unique in the desk, ignoring case.",
+          "x-default": "needed for a new one",
+          "x-limit": "1 to 64 characters on one line",
+          "maxLength": 64,
+          "type": "string",
+          "examples": [
+            "Online shop"
+          ]
+        },
+        "description": {
+          "description": "What this product is, for people and for the AI agent. null or empty clears it.",
+          "x-default": "null",
+          "x-limit": "1000 characters",
+          "x-clears": true,
+          "maxLength": 1000,
+          "type": [
+            "string",
+            "null"
+          ],
+          "examples": [
+            "The web shop: catalogue, cart and checkout."
+          ]
+        },
+        "default": {
+          "description": "true: this project takes the tickets nothing else claims. Exactly one project is the default, so it is moved by naming another one, never switched off.",
+          "x-default": "false",
+          "x-limit": "true or false",
+          "type": "boolean",
+          "examples": [
+            false
+          ]
+        },
+        "privacy": {
+          "description": "How personal data in new error text is handled (docs/privacy.md). A weaker profile than the project has needs --weaken-privacy.",
+          "x-default": "standard",
+          "x-limit": "off, standard, healthcare-de",
+          "type": "string",
+          "enum": [
+            "off",
+            "standard",
+            "healthcare-de"
+          ],
+          "examples": [
+            "standard"
+          ]
+        },
+        "repositories": {
+          "description": "GitHub repositories: owner/name, or { name: owner/name, issues: all, labelled or off }. The name alone is issues: all. all: every issue, unless a label sends it to another project; only one project per repository takes all. labelled: only issues with one of issueLabels. off: no issue, only pull requests, checks, fixes and environments.",
+          "x-default": "[]",
+          "x-limit": "100 repositories",
+          "maxItems": 100,
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "issues": {
+                    "type": "string",
+                    "enum": [
+                      "all",
+                      "labelled",
+                      "off"
+                    ]
+                  }
+                },
+                "required": [
+                  "name",
+                  "issues"
+                ],
+                "additionalProperties": false
+              }
+            ]
+          },
+          "examples": [
+            [
+              "acme/shop",
+              {
+                "name": "acme/tools",
+                "issues": "labelled"
+              }
+            ]
+          ]
+        },
+        "issueLabels": {
+          "description": "GitHub labels, compared in lower case, that bring an issue of a listed repository to this project. A label belongs to one project of the desk. These are not the area labels.",
+          "x-default": "[]",
+          "x-limit": "30 labels without a comma",
+          "maxItems": 30,
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "examples": [
+            [
+              "shop"
+            ]
+          ]
+        },
+        "areaLabels": {
+          "description": "Labels the AI agent may pick from. Empty: it sets none.",
+          "x-default": "[]",
+          "x-limit": "30 labels in lower case",
+          "maxItems": 30,
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "examples": [
+            [
+              "cart",
+              "checkout"
+            ]
+          ]
+        },
+        "workRules": {
+          "description": "How work is done in this project, read by agents. null or empty: the general rules.",
+          "x-default": "null",
+          "x-limit": "4000 characters",
+          "x-clears": true,
+          "maxLength": 4000,
+          "type": [
+            "string",
+            "null"
+          ],
+          "examples": [
+            "Write a test first. Name the ticket key in the pull request title."
+          ]
+        },
+        "agent": {
+          "description": "The AI agent of this project.",
+          "x-default": "enabled, no limit of its own",
+          "x-limit": "the fields below",
+          "type": "object",
+          "properties": {
+            "enabled": {
+              "description": "false: the AI agent analyses no error of this project.",
+              "x-default": "true",
+              "x-limit": "true or false",
+              "type": "boolean",
+              "examples": [
+                true
+              ]
+            },
+            "dailyLimitUsd": {
+              "description": "The most the AI agent may spend a day (UTC) on this project, in USD. null: only the limit of the desk.",
+              "x-default": "null",
+              "x-limit": "0 to 100000",
+              "x-clears": true,
+              "type": [
+                "number",
+                "null"
+              ],
+              "examples": [
+                2.5
+              ]
+            }
+          },
+          "additionalProperties": false,
+          "examples": [
+            {
+              "enabled": true,
+              "dailyLimitUsd": 2
+            }
+          ]
+        }
+      },
+      "required": [
+        "key"
+      ],
+      "additionalProperties": false,
+      "description": "The project. One file is one project.",
+      "x-default": "none, always needed",
+      "x-limit": "the fields below",
+      "examples": [
+        {
+          "key": "SHOP",
+          "name": "Online shop"
+        }
+      ]
+    },
+    "environments": {
+      "description": "Where the project runs, in order, first to closing.",
+      "x-default": "left alone",
+      "x-limit": "20 environments",
+      "maxItems": 20,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string",
+            "description": "Names the environment inside the project. Sources point to it with their environment.",
+            "x-default": "none, always needed",
+            "x-limit": "lower case letters, digits and single dashes, 64 characters",
+            "examples": [
+              "production"
+            ]
+          },
+          "name": {
+            "description": "What people see.",
+            "x-default": "needed for a new one",
+            "x-limit": "1 to 64 characters",
+            "maxLength": 64,
+            "type": "string",
+            "examples": [
+              "Production"
+            ]
+          },
+          "status": {
+            "description": "The workflow status (key or name) a ticket gets when its fix is live here. It must mean Deployed; of the statuses a new desk has, those are Ready on dev and Ready on staging. null: tickets do not move. The closing environment has none.",
+            "x-default": "null",
+            "x-limit": "a status of this desk",
+            "x-clears": true,
+            "type": [
+              "string",
+              "null"
+            ],
+            "examples": [
+              "Ready on staging"
+            ]
+          },
+          "version": {
+            "description": "Where the running version is read.",
+            "x-default": "no address",
+            "x-limit": "the fields below",
+            "type": "object",
+            "properties": {
+              "url": {
+                "description": "The address that says which version runs, as JSON. null: none.",
+                "x-default": "null",
+                "x-limit": "http or https, no user name or password, 2048 characters",
+                "x-clears": true,
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "examples": [
+                  "https://shop.example.com/version"
+                ]
+              },
+              "field": {
+                "description": "The field of that JSON that holds the version.",
+                "x-default": "appVersion",
+                "x-limit": "1 to 64 characters",
+                "maxLength": 64,
+                "type": "string",
+                "examples": [
+                  "version"
+                ]
+              },
+              "everyMinutes": {
+                "description": "How often the address is asked.",
+                "x-default": "5",
+                "x-limit": "1 to 1440 minutes",
+                "minimum": 1,
+                "maximum": 1440,
+                "type": "number",
+                "examples": [
+                  5
+                ]
+              },
+              "graceMinutes": {
+                "description": "How long after a new version an error still counts as the old one.",
+                "x-default": "10",
+                "x-limit": "0 to 1440 minutes",
+                "minimum": 0,
+                "maximum": 1440,
+                "type": "number",
+                "examples": [
+                  10
+                ]
+              }
+            },
+            "additionalProperties": false,
+            "examples": [
+              {
+                "url": "https://shop.example.com/version",
+                "field": "version"
+              }
+            ]
+          },
+          "repository": {
+            "description": "The repository that is deployed here; one of the repositories of the project. Empty: none.",
+            "x-default": "the one of the environment listed before it, else empty",
+            "x-limit": "owner/name",
+            "type": "string",
+            "examples": [
+              "acme/shop"
+            ]
+          },
+          "closing": {
+            "description": "true: a fix that is live here closes the ticket. One environment at most; marking one takes the mark off the others.",
+            "x-default": "false",
+            "x-limit": "true or false",
+            "type": "boolean",
+            "examples": [
+              true
+            ]
+          },
+          "enabled": {
+            "description": "true: the desk asks the version address and moves tickets. It needs an address, a repository and an enabled closing environment.",
+            "x-default": "false",
+            "x-limit": "true or false",
+            "type": "boolean",
+            "examples": [
+              true
+            ]
+          }
+        },
+        "required": [
+          "key"
+        ],
+        "additionalProperties": false
+      },
+      "examples": [
+        [
+          {
+            "key": "production",
+            "name": "Production",
+            "closing": true
+          }
+        ]
+      ]
+    },
+    "sources": {
+      "description": "Where errors come from.",
+      "x-default": "left alone",
+      "x-limit": "no limit of its own",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string",
+            "description": "Names the error source in the whole desk. Never free again once used.",
+            "x-default": "none, always needed",
+            "x-limit": "lower case letters, digits and dashes, 63 characters",
+            "pattern": "^[a-z0-9][a-z0-9-]{0,62}$",
+            "examples": [
+              "shop-web"
+            ]
+          },
+          "name": {
+            "description": "What people see.",
+            "x-default": "needed for a new one",
+            "x-limit": "1 to 120 characters",
+            "maxLength": 120,
+            "type": "string",
+            "examples": [
+              "Shop web"
+            ]
+          },
+          "kind": {
+            "description": "How errors arrive. A change of kind ends the tokens of the source.",
+            "x-default": "needed for a new one",
+            "x-limit": "a kind of this desk (see \"Source settings\")",
+            "type": "string",
+            "examples": [
+              "http"
+            ],
+            "enum": [
+              "victoria",
+              "collector",
+              "http",
+              "otlp"
+            ]
+          },
+          "environment": {
+            "description": "The environment the errors come from. When it is the key of an environment of the project, releases are followed.",
+            "x-default": "needed for a new one",
+            "x-limit": "letters, digits, dots, colons, dashes, underscores; 120 characters",
+            "type": "string",
+            "examples": [
+              "production"
+            ]
+          },
+          "services": {
+            "description": "The service names to read. Empty: every service.",
+            "x-default": "[]",
+            "x-limit": "20 names",
+            "maxItems": 20,
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "examples": [
+              [
+                "shop-backend"
+              ]
+            ]
+          },
+          "enabled": {
+            "description": "false: the source is switched off.",
+            "x-default": "true",
+            "x-limit": "true or false",
+            "type": "boolean",
+            "examples": [
+              true
+            ]
+          },
+          "settings": {
+            "description": "What only one kind needs. On an existing source a field that is left out stays, and null clears it.",
+            "x-default": "{}",
+            "x-limit": "see \"Source settings\"",
+            "type": "object",
+            "propertyNames": {
+              "type": "string"
+            },
+            "additionalProperties": {},
+            "examples": [
+              {
+                "origins": [
+                  "https://shop.example.com"
+                ]
+              }
+            ]
+          }
+        },
+        "required": [
+          "key"
+        ],
+        "additionalProperties": false,
+        "allOf": [
+          {
+            "if": {
+              "required": [
+                "kind"
+              ],
+              "properties": {
+                "kind": {
+                  "const": "victoria"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "settings": {
+                  "type": [
+                    "object",
+                    "null"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "logsUrl": {
+                      "description": "VictoriaLogs address. As the desk reaches it. 1 address is enough.",
+                      "examples": [
+                        "http://victoria-logs:9428"
+                      ]
+                    },
+                    "tracesUrl": {
+                      "description": "VictoriaTraces address. 1 address is enough.",
+                      "examples": [
+                        "http://victoria-traces:10428"
+                      ]
+                    },
+                    "environmentTag": {
+                      "description": "Environment tag. Change it if your logs use another name.",
+                      "examples": [
+                        "production"
+                      ]
+                    },
+                    "tracesUiUrl": {
+                      "description": "Trace viewer. Tickets then link to the trace.",
+                      "examples": [
+                        "https://traces.example.com"
+                      ]
+                    },
+                    "grafana": {
+                      "type": [
+                        "object",
+                        "null"
+                      ],
+                      "additionalProperties": false,
+                      "properties": {
+                        "url": {
+                          "description": "Grafana. AI clients then get links to Grafana. It needs all 3 fields.",
+                          "examples": [
+                            "https://grafana.example.com"
+                          ]
+                        },
+                        "logsDatasourceUid": {
+                          "description": "Grafana UID of the logs"
+                        },
+                        "tracesDatasourceUid": {
+                          "description": "Grafana UID of the traces"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "required": [
+                "kind"
+              ],
+              "properties": {
+                "kind": {
+                  "const": "collector"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "settings": {
+                  "type": [
+                    "object",
+                    "null"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "environmentTag": {
+                      "description": "Environment tag. Change it if your logs use another name.",
+                      "examples": [
+                        "production"
+                      ]
+                    },
+                    "payload": {
+                      "description": "What it sends",
+                      "enum": [
+                        "redacted",
+                        "structured",
+                        null
+                      ]
+                    },
+                    "tracesUiUrl": {
+                      "description": "Trace viewer. Tickets then link to the trace.",
+                      "examples": [
+                        "https://traces.example.com"
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "required": [
+                "kind"
+              ],
+              "properties": {
+                "kind": {
+                  "const": "http"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "settings": {
+                  "type": [
+                    "object",
+                    "null"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "origins": {
+                      "description": "Web pages that may send. For errors from browsers. Anyone can read the token there. It only reports errors.",
+                      "examples": [
+                        "https://shop.example.com"
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "required": [
+                "kind"
+              ],
+              "properties": {
+                "kind": {
+                  "const": "otlp"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "settings": {
+                  "type": [
+                    "object",
+                    "null"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "origins": {
+                      "description": "Web pages that may send. For errors from browsers. Anyone can read the token there. It only reports errors.",
+                      "examples": [
+                        "https://shop.example.com"
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      "examples": [
+        [
+          {
+            "key": "shop-web",
+            "name": "Shop web",
+            "kind": "http",
+            "environment": "production"
+          }
+        ]
+      ]
+    },
+    "ignore": {
+      "description": "Errors that are dropped before they make a ticket.",
+      "x-default": "left alone",
+      "x-limit": "100 rules",
+      "maxItems": 100,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "service": {
+            "description": "Errors of this service are dropped.",
+            "x-default": "one of service, operation, message, environment is needed",
+            "x-limit": "500 characters, the whole text, * stands for anything",
+            "maxLength": 500,
+            "type": "string",
+            "examples": [
+              "healthcheck-*"
+            ]
+          },
+          "operation": {
+            "description": "Errors of this operation are dropped.",
+            "x-default": "one of service, operation, message, environment is needed",
+            "x-limit": "500 characters, the whole text, * stands for anything",
+            "maxLength": 500,
+            "type": "string",
+            "examples": [
+              "GET /ping"
+            ]
+          },
+          "message": {
+            "description": "Errors with this message are dropped.",
+            "x-default": "one of service, operation, message, environment is needed",
+            "x-limit": "500 characters, the whole text, * stands for anything",
+            "maxLength": 500,
+            "type": "string",
+            "examples": [
+              "*ResizeObserver loop*"
+            ]
+          },
+          "environment": {
+            "description": "Errors from this environment are dropped.",
+            "x-default": "one of service, operation, message, environment is needed",
+            "x-limit": "500 characters, the whole text, * stands for anything",
+            "maxLength": 500,
+            "type": "string",
+            "examples": [
+              "load-test"
+            ]
+          },
+          "reason": {
+            "description": "Why these errors are not wanted.",
+            "x-default": "needed for a new one",
+            "x-limit": "500 characters",
+            "maxLength": 500,
+            "type": "string",
+            "examples": [
+              "Browser noise, no effect for people"
+            ]
+          },
+          "enabled": {
+            "description": "false: the rule is kept and drops nothing.",
+            "x-default": "true",
+            "x-limit": "true or false",
+            "type": "boolean",
+            "examples": [
+              true
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "oneOf": [
+          {
+            "required": [
+              "service"
+            ]
+          },
+          {
+            "required": [
+              "operation"
+            ]
+          },
+          {
+            "required": [
+              "message"
+            ]
+          },
+          {
+            "required": [
+              "environment"
+            ]
+          }
+        ]
+      },
+      "examples": [
+        [
+          {
+            "message": "*ResizeObserver loop*",
+            "reason": "Browser noise"
+          }
+        ]
+      ]
+    }
+  },
+  "required": [
+    "version",
+    "project"
+  ],
+  "additionalProperties": false
+}

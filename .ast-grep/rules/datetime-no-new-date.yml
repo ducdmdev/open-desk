@@ -1,0 +1,20 @@
+id: datetime-no-new-date
+message: 'Time comes from src/utilities/date.ts (`clock.now()`, `clock.nowDate()`, `clock.toDate()`), not from `new Date()`.'
+severity: error
+language: TypeScript
+ignores:
+  - 'src/utilities/date.ts'
+  - '__tests__/**'
+  - 'web/__tests__/**'
+  - 'vitest.global-setup.ts'
+rule:
+  pattern: new Date($$$ARGS)
+---
+id: datetime-no-new-date-tsx
+message: 'Time comes from src/utilities/date.ts (`clock.now()`, `clock.nowDate()`, `clock.toDate()`), not from `new Date()`.'
+severity: error
+language: Tsx
+ignores:
+  - 'web/__tests__/**'
+rule:
+  pattern: new Date($$$ARGS)

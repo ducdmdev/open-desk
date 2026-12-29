@@ -1,0 +1,1 @@
+ALTER TABLE "release_environments" ADD COLUMN "last_poll_missing" jsonb;

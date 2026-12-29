@@ -1,0 +1,15 @@
+# yaml-language-server: $schema=../docs/project-file.schema.json
+# Applied by `task dev` before the server starts: one source of the default project that reads the fake
+# VictoriaLogs and VictoriaTraces on port 3598 (scripts/fake-victoria.ts).
+version: 1
+project:
+  key: DESK
+sources:
+  - key: local-fake
+    name: Local fake Victoria
+    kind: victoria
+    environment: dev
+    settings:
+      environmentTag: development
+      logsUrl: http://127.0.0.1:3598
+      tracesUrl: http://127.0.0.1:3598

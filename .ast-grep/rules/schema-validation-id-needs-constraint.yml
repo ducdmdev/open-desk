@@ -1,0 +1,11 @@
+id: schema-validation-id-needs-constraint
+message: 'An id field needs at least `.nonempty()`, or `z.uuidv7()` for an id the desk made.'
+severity: error
+language: TypeScript
+rule:
+  pattern:
+    context: 'const _x = { $KEY: z.string() };'
+    selector: pair
+constraints:
+  KEY:
+    regex: '(^id$|Id$)'

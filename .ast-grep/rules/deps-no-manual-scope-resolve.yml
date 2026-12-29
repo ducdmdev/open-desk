@@ -1,0 +1,16 @@
+id: deps-no-manual-scope-resolve
+message: 'Declare the dependency in `deps`; `scope.resolve` is for process entry points and tests.'
+severity: error
+language: TypeScript
+ignores:
+  - 'src/main.ts'
+  - 'src/collector-main.ts'
+  - 'src/web-main.ts'
+  - 'scripts/**'
+  - '__tests__/**'
+  - 'web/__tests__/**'
+rule:
+  pattern: $SCOPE.resolve($$$ARGS)
+constraints:
+  SCOPE:
+    regex: '(^scope$|\.scope$)'

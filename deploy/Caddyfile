@@ -1,0 +1,28 @@
+{
+	admin localhost:2019
+	http_port {$DESK_HTTP_PORT}
+	https_port {$DESK_HTTPS_PORT}
+	servers {
+		protocols h1 h2
+	}
+}
+
+{$DESK_PUBLIC_URL} {
+	request_body {
+		max_size 36MiB
+	}
+
+	@server path /api /api/* /mcp /mcp/* /health /health/* /oauth /oauth/* /otlp /otlp/* /.well-known /.well-known/*
+	@answers path /api/*
+	handle @server {
+		encode @answers zstd gzip
+		reverse_proxy server:3600 {
+			header_up X-Forwarded-For {remote_host}
+		}
+	}
+
+	handle {
+		encode zstd gzip
+		reverse_proxy web:3601
+	}
+}

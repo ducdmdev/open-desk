@@ -1,0 +1,6 @@
+id: schema-validation-no-zod-string-url
+message: 'Use `z.url()`, not `z.string().url()`.'
+severity: error
+language: TypeScript
+rule:
+  pattern: z.string().url()

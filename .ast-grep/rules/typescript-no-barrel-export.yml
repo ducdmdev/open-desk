@@ -1,0 +1,15 @@
+id: typescript-no-barrel-export
+message: 'No barrel files: import from the module that defines the name, not through `export *`.'
+severity: error
+language: TypeScript
+rule:
+  kind: export_statement
+  regex: '^export (type )?\* from '
+---
+id: typescript-no-barrel-export-tsx
+message: 'No barrel files: import from the module that defines the name, not through `export *`.'
+severity: error
+language: Tsx
+rule:
+  kind: export_statement
+  regex: '^export (type )?\* from '

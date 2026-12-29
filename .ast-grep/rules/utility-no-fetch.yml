@@ -1,0 +1,8 @@
+id: utility-no-fetch
+message: 'Utilities are pure: a network call belongs in src/resources.'
+severity: error
+language: TypeScript
+files:
+  - 'src/utilities/**/*.ts'
+rule:
+  pattern: fetch($$$ARGS)

@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, interactive-widget=resizes-content" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#003e4a" data-mode="light" data-color="#003e4a" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#002d37" data-mode="dark" data-color="#002d37" />
+    <title></title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script src="/theme-boot.js"></script>
+  </head>
+  <body>
+    <noscript>
+      <style>
+        :root { color-scheme: light dark }
+        body { margin: 0; padding: clamp(24px, 5vh, 52px) clamp(20px, 6vw, 96px); font: 16px/1.45 system-ui, sans-serif; background: light-dark(#003e4a, #002d37); color: light-dark(#e5f7fc, #d2edf5) }
+        h1 { max-width: 17.5em; margin: 20vh 0 0; font-size: clamp(31px, 5.7vw, 72px); line-height: 1.2; letter-spacing: -.03em; overflow-wrap: anywhere }
+        main p { margin: .9em 0 0; font-size: clamp(18px, 1.6vw, 23px); color: light-dark(#bcd6dd, #b5d0d7) }
+      </style>
+      <main>
+        <h1>This page needs JavaScript.</h1>
+        <p>Turn it on, then load the page again.</p>
+      </main>
+    </noscript>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

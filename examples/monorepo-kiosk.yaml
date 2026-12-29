@@ -1,0 +1,19 @@
+# yaml-language-server: $schema=../docs/project-file.schema.json
+# Two products in one repository, part 2 of 2: the kiosk takes only the issues of acme/shop with the label "kiosk".
+# The other product is examples/monorepo-shop.yaml. Each project follows its own releases from the same repository.
+# Apply it:  task project:apply -- examples/monorepo-kiosk.yaml --dry-run
+version: 1
+project:
+  key: KIOSK
+  name: Kiosk
+  repositories: [{ name: acme/shop, issues: labelled }]
+  issueLabels: [kiosk]
+environments:
+  - key: kiosk-fleet
+    name: Kiosk fleet
+    version:
+      url: https://kiosk.example.com/version
+      field: version
+    repository: acme/shop
+    closing: true
+    enabled: true

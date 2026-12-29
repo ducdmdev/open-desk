@@ -1,0 +1,6 @@
+id: schema-validation-no-zod-string-email
+message: 'Use `z.email()`, not `z.string().email()`.'
+severity: error
+language: TypeScript
+rule:
+  pattern: z.string().email()

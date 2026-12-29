@@ -1,0 +1,8 @@
+id: schema-validation-no-zod-min-1
+message: 'A required string is `z.string().nonempty()`, not `.min(1)`.'
+severity: error
+language: TypeScript
+rule:
+  any:
+    - pattern: z.string().min(1)
+    - pattern: z.string().trim().min(1)

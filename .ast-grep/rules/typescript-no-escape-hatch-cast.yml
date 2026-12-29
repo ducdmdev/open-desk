@@ -1,0 +1,17 @@
+id: typescript-no-escape-hatch-cast
+message: 'No `as any` and no `as unknown as X`. Parse with Zod, use a type guard, or fix the type.'
+severity: error
+language: TypeScript
+rule:
+  any:
+    - pattern: $E as any
+    - pattern: $E as unknown as $T
+---
+id: typescript-no-escape-hatch-cast-tsx
+message: 'No `as any` and no `as unknown as X`. Parse with Zod, use a type guard, or fix the type.'
+severity: error
+language: Tsx
+rule:
+  any:
+    - pattern: $E as any
+    - pattern: $E as unknown as $T

@@ -1,0 +1,19 @@
+id: id-no-crypto-random-uuid
+message: 'Ids come from src/utilities/id.ts, not from `crypto.randomUUID()`.'
+severity: error
+language: TypeScript
+ignores:
+  - 'src/utilities/id.ts'
+  - '__tests__/**'
+  - 'web/__tests__/**'
+rule:
+  pattern: crypto.randomUUID()
+---
+id: id-no-crypto-random-uuid-tsx
+message: 'Ids come from src/utilities/id.ts, not from `crypto.randomUUID()`.'
+severity: error
+language: Tsx
+ignores:
+  - 'web/__tests__/**'
+rule:
+  pattern: crypto.randomUUID()

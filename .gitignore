@@ -1,0 +1,13 @@
+node_modules/
+dist/
+.work/
+.env
+.env.collector
+deploy/backups/
+deploy/collector.env
+.npmrc
+.collector-state/
+logs/
+*.local
+.DS_Store
+coverage/

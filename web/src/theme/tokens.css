@@ -1,0 +1,312 @@
+:root {
+  color-scheme: light dark;
+
+  --surface-page-light: #fafdfe;
+  --surface-page-dark: #0c1214;
+  --surface-sunken-light: #edf5f8;
+  --surface-sunken-dark: #131b1d;
+  --surface-light: #ffffff;
+  --surface-dark: #182224;
+  --surface-raised-light: #ffffff;
+  --surface-raised-dark: #182224;
+  --surface-active-light: #e0ecef;
+  --surface-active-dark: #1b272a;
+  --ink-strong-light: #0f2125;
+  --ink-strong-dark: #ecf1f3;
+  --ink-light: #0f2125;
+  --ink-dark: #ecf1f3;
+  --ink-quiet-light: #4a5b60;
+  --ink-quiet-dark: #a5b2b6;
+  --ink-disabled-light: #7f9094;
+  --ink-disabled-dark: #627276;
+  --line-light: #d7e2e5;
+  --line-dark: #243033;
+  --line-control-light: #73888d;
+  --line-control-dark: #6c8085;
+  --deep-light: #003e4a;
+  --deep-dark: #002d37;
+  --deep-sunken-light: #00303a;
+  --deep-sunken-dark: #002229;
+  --deep-lift-light: #07515f;
+  --deep-lift-dark: #063e49;
+  --deep-line-light: #2e6370;
+  --deep-line-dark: #245560;
+  --deep-quiet-light: #bcd6dd;
+  --deep-quiet-dark: #b5d0d7;
+  --deep-word-light: #71c6da;
+  --deep-word-dark: #6abfd4;
+  --deep-paper-light: #e5f7fc;
+  --deep-paper-dark: #d2edf5;
+  --deep-ink-light: #00323b;
+  --deep-ink-dark: #00272f;
+
+  --surface-page: light-dark(var(--surface-page-light), var(--surface-page-dark));
+  --surface-sunken: light-dark(var(--surface-sunken-light), var(--surface-sunken-dark));
+  --surface: light-dark(var(--surface-light), var(--surface-dark));
+  --surface-raised: light-dark(var(--surface-raised-light), var(--surface-raised-dark));
+  --surface-active: light-dark(var(--surface-active-light), var(--surface-active-dark));
+  --surface-selected: var(--accent-tint);
+
+  --ink-strong: light-dark(var(--ink-strong-light), var(--ink-strong-dark));
+  --ink: light-dark(var(--ink-light), var(--ink-dark));
+  --ink-quiet: light-dark(var(--ink-quiet-light), var(--ink-quiet-dark));
+  --ink-disabled: light-dark(var(--ink-disabled-light), var(--ink-disabled-dark));
+
+  --line: light-dark(var(--line-light), var(--line-dark));
+  --line-control: light-dark(var(--line-control-light), var(--line-control-dark));
+
+  --deep: light-dark(var(--deep-light), var(--deep-dark));
+  --deep-sunken: light-dark(var(--deep-sunken-light), var(--deep-sunken-dark));
+  --deep-lift: light-dark(var(--deep-lift-light), var(--deep-lift-dark));
+  --deep-line: light-dark(var(--deep-line-light), var(--deep-line-dark));
+  --deep-quiet: light-dark(var(--deep-quiet-light), var(--deep-quiet-dark));
+  --deep-word: light-dark(var(--deep-word-light), var(--deep-word-dark));
+  --deep-paper: light-dark(var(--deep-paper-light), var(--deep-paper-dark));
+  --deep-ink: light-dark(var(--deep-ink-light), var(--deep-ink-dark));
+  --deep-on: #ffffff;
+  --deep-danger: #ff8a7d;
+  --deep-warning: #f2b65a;
+  --deep-success: #6bd193;
+
+  --accent-solid-light: #0b7285;
+  --accent-solid-dark: #2e889b;
+  --accent-solid-hover-light: #006374;
+  --accent-solid-hover-dark: #4097ab;
+  --accent-solid-active-light: #005766;
+  --accent-solid-active-dark: #4da3b7;
+  --accent-on-light: #ffffff;
+  --accent-on-dark: #0f1216;
+  --accent-ink-light: #0b7285;
+  --accent-ink-dark: #4ca3b7;
+  --accent-tint-light: #d2f2fa;
+  --accent-tint-dark: #02313b;
+  --accent-line-light: #0b7285;
+  --accent-line-dark: #268195;
+  --accent-focus-light: #0b7285;
+  --accent-focus-dark: #4ca3b7;
+
+  --accent-solid: light-dark(var(--accent-solid-light), var(--accent-solid-dark));
+  --accent-solid-hover: light-dark(var(--accent-solid-hover-light), var(--accent-solid-hover-dark));
+  --accent-solid-active: light-dark(var(--accent-solid-active-light), var(--accent-solid-active-dark));
+  --accent-on: light-dark(var(--accent-on-light), var(--accent-on-dark));
+  --accent-ink: light-dark(var(--accent-ink-light), var(--accent-ink-dark));
+  --accent-tint: light-dark(var(--accent-tint-light), var(--accent-tint-dark));
+  --accent-line: light-dark(var(--accent-line-light), var(--accent-line-dark));
+  --accent-focus: light-dark(var(--accent-focus-light), var(--accent-focus-dark));
+
+  --danger-tint: light-dark(#fbe9e7, #3c211e);
+  --danger-ink: light-dark(#b3261e, #ff8a7d);
+  --danger-line: light-dark(#f0bdb8, #6e3a34);
+  --danger-solid: light-dark(#b3261e, #ff8a7d);
+  --danger-solid-hover: light-dark(#93201a, #ffa599);
+  --danger-on: light-dark(#ffffff, #2a0f0c);
+
+  --warning-tint: light-dark(#faf0dc, #362b19);
+  --warning-ink: light-dark(#8a5200, #f2b65a);
+
+  --success-tint: light-dark(#e2f3e8, #1a3425);
+  --success-ink: light-dark(#1b7441, #6bd193);
+  --success-solid: light-dark(#1b7441, #6bd193);
+  --success-on: light-dark(#ffffff, #07240f);
+
+  --scrim: light-dark(rgb(12 22 26 / 0.45), rgb(0 0 0 / 0.6));
+  --foreign-paper: oklch(1 0 0);
+  --shade: light-dark(rgb(12 22 26 / 0.14), rgb(0 0 0 / 0.45));
+
+  --elevation-float: 0 18px 46px var(--shade);
+  --elevation-dialog: 0 30px 80px var(--shade);
+  --elevation-drag: 0 8px 24px var(--shade);
+  --elevation-lift: 0 1px 3px var(--shade);
+
+  --size-control: 2.5rem;
+  --size-control-compact: 2.125rem;
+  --size-row: 2.3125rem;
+  --size-target: 2.75rem;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+@theme {
+  --color-*: initial;
+  --radius-*: initial;
+  --shadow-*: initial;
+  --font-serif: initial;
+  --font-sans: "Schibsted Grotesk", system-ui, sans-serif;
+  --font-mono: "Spline Sans Mono", ui-monospace, monospace;
+
+  --font-weight-*: initial;
+  --font-weight-normal: 420;
+  --font-weight-medium: 550;
+  --font-weight-semibold: 650;
+  --font-weight-bold: 700;
+
+  --text-*: initial;
+  --text-2xs: 0.75rem;
+  --text-2xs--line-height: 1rem;
+  --text-2xs--letter-spacing: 0em;
+  --text-xs: 0.8125rem;
+  --text-xs--line-height: 1.125rem;
+  --text-xs--letter-spacing: 0em;
+  --text-sm: 0.875rem;
+  --text-sm--line-height: 1.25rem;
+  --text-sm--letter-spacing: 0em;
+  --text-base: 0.9375rem;
+  --text-base--line-height: 1.4375rem;
+  --text-base--letter-spacing: -0.008em;
+  --text-md: 1rem;
+  --text-md--line-height: 1.5rem;
+  --text-md--letter-spacing: -0.01em;
+  --text-lg: 1.09375rem;
+  --text-lg--line-height: 1.4375rem;
+  --text-lg--letter-spacing: -0.014em;
+  --text-xl: 1.1875rem;
+  --text-xl--line-height: 1.6875rem;
+  --text-xl--letter-spacing: -0.017em;
+  --text-2xl: 1.4375rem;
+  --text-2xl--line-height: 1.8125rem;
+  --text-2xl--letter-spacing: -0.021em;
+  --text-say: clamp(1.625rem, 2.2vw, 2.125rem);
+  --text-say--line-height: 1.18;
+  --text-say--letter-spacing: -0.026em;
+  --text-say--font-weight: var(--font-weight-semibold);
+  --text-say-ticket: clamp(1.4375rem, 1.95vw, 1.875rem);
+  --text-say-ticket--line-height: 1.18;
+  --text-say-ticket--letter-spacing: -0.026em;
+  --text-say-ticket--font-weight: var(--font-weight-semibold);
+  --text-say-phone: 1.4375rem;
+  --text-say-phone--line-height: 1.75rem;
+  --text-say-phone--letter-spacing: -0.026em;
+  --text-say-phone--font-weight: var(--font-weight-semibold);
+  --text-door: clamp(1.9375rem, 5.7vw, 5.375rem);
+  --text-door--line-height: 1.28;
+  --text-door--letter-spacing: -0.037em;
+  --text-door--font-weight: var(--font-weight-semibold);
+  --text-door-phone: min(1.9375rem, 8.1vw);
+  --text-door-phone--line-height: 1.32;
+  --text-door-phone--letter-spacing: -0.03em;
+  --text-door-phone--font-weight: var(--font-weight-semibold);
+  --text-door-ask: clamp(1.6875rem, 3.5vw, 3.25rem);
+  --text-door-ask--line-height: 1.16;
+  --text-door-ask--letter-spacing: -0.03em;
+  --text-door-ask--font-weight: var(--font-weight-semibold);
+  --text-door-ask-phone: min(1.6875rem, 7.4vw);
+  --text-door-ask-phone--line-height: 1.2;
+  --text-door-ask-phone--letter-spacing: -0.024em;
+  --text-door-ask-phone--font-weight: var(--font-weight-semibold);
+  --text-door-more: clamp(1.125rem, 1.6vw, 1.4375rem);
+  --text-door-more--line-height: 1.4;
+  --text-door-more--letter-spacing: -0.012em;
+
+  --radius-check: 0.1875rem;
+  --radius-mark: 0.375rem;
+  --radius-entry: 0.625rem;
+  --radius-control: 0.875rem;
+  --radius-surface: 1.125rem;
+  --radius-sheet: 1.5rem;
+
+  --breakpoint-tablet: 47.5625rem;
+  --breakpoint-desk: 61.3125rem;
+  --breakpoint-wide: 77.5625rem;
+
+  --z-index-sticky: 10;
+  --z-index-overlay: 40;
+  --z-index-popover: 50;
+  --z-index-bar: 70;
+
+  --default-transition-duration: 120ms;
+
+  --animate-appear: rise 130ms ease-out;
+  --animate-fade: fade 150ms ease-out;
+  --animate-breathe: breathe 1.5s ease-in-out infinite alternate;
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(7px);
+    }
+  }
+
+  @keyframes fade {
+    from {
+      opacity: 0;
+    }
+  }
+
+  @keyframes breathe {
+    to {
+      opacity: 0.45;
+    }
+  }
+}
+
+@theme inline {
+  --color-surface-page: var(--surface-page);
+  --color-surface-sunken: var(--surface-sunken);
+  --color-surface: var(--surface);
+  --color-surface-raised: var(--surface-raised);
+  --color-surface-active: var(--surface-active);
+  --color-surface-selected: var(--surface-selected);
+
+  --color-ink-strong: var(--ink-strong);
+  --color-ink: var(--ink);
+  --color-ink-quiet: var(--ink-quiet);
+  --color-ink-disabled: var(--ink-disabled);
+
+  --color-line: var(--line);
+  --color-line-control: var(--line-control);
+
+  --color-accent-solid: var(--accent-solid);
+  --color-accent-solid-hover: var(--accent-solid-hover);
+  --color-accent-solid-active: var(--accent-solid-active);
+  --color-accent-on: var(--accent-on);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-tint: var(--accent-tint);
+  --color-accent-line: var(--accent-line);
+
+  --color-danger-tint: var(--danger-tint);
+  --color-danger-ink: var(--danger-ink);
+  --color-danger-line: var(--danger-line);
+  --color-danger-solid: var(--danger-solid);
+  --color-danger-solid-hover: var(--danger-solid-hover);
+  --color-danger-on: var(--danger-on);
+
+  --color-warning-tint: var(--warning-tint);
+  --color-warning-ink: var(--warning-ink);
+
+  --color-success-tint: var(--success-tint);
+  --color-success-ink: var(--success-ink);
+  --color-success-solid: var(--success-solid);
+  --color-success-on: var(--success-on);
+
+  --color-deep: var(--deep);
+  --color-deep-sunken: var(--deep-sunken);
+  --color-deep-lift: var(--deep-lift);
+  --color-deep-line: var(--deep-line);
+  --color-deep-quiet: var(--deep-quiet);
+  --color-deep-word: var(--deep-word);
+  --color-deep-paper: var(--deep-paper);
+  --color-deep-ink: var(--deep-ink);
+  --color-deep-on: var(--deep-on);
+  --color-deep-danger: var(--deep-danger);
+  --color-deep-warning: var(--deep-warning);
+  --color-deep-success: var(--deep-success);
+
+  --color-scrim: var(--scrim);
+  --color-foreign-paper: var(--foreign-paper);
+
+  --shadow-float: var(--elevation-float);
+  --shadow-dialog: var(--elevation-dialog);
+  --shadow-drag: var(--elevation-drag);
+  --shadow-lift: var(--elevation-lift);
+
+  --spacing-control: var(--size-control);
+  --spacing-control-compact: var(--size-control-compact);
+  --spacing-row: var(--size-row);
+  --spacing-target: var(--size-target);
+}

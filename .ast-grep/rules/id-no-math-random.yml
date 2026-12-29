@@ -1,0 +1,18 @@
+id: id-no-math-random
+message: 'No `Math.random()`: ids come from src/utilities/id.ts.'
+severity: error
+language: TypeScript
+ignores:
+  - '__tests__/**'
+  - 'web/__tests__/**'
+rule:
+  pattern: Math.random()
+---
+id: id-no-math-random-tsx
+message: 'No `Math.random()`: ids come from src/utilities/id.ts.'
+severity: error
+language: Tsx
+ignores:
+  - 'web/__tests__/**'
+rule:
+  pattern: Math.random()

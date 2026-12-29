@@ -1,0 +1,128 @@
+name: Release
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      version:
+        description: A release that exists, such as 0.1.0, whose images and npm package are made again
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  please:
+    if: github.event_name == 'push'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+      issues: write
+      pull-requests: write
+    outputs:
+      created: ${{ steps.please.outputs.release_created }}
+      version: ${{ steps.please.outputs.version }}
+    steps:
+      - id: please
+        uses: googleapis/release-please-action@27f1e904f8f8f51ba798e71484ab92895a74d0dc # v5.0.4
+        with:
+          token: ${{ secrets.RELEASE_PLEASE_TOKEN || github.token }}
+
+  version:
+    needs: please
+    if: ${{ !cancelled() && (needs.please.outputs.created == 'true' || github.event_name == 'workflow_dispatch') }}
+    runs-on: ubuntu-24.04
+    outputs:
+      number: ${{ steps.read.outputs.number }}
+    steps:
+      - id: read
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CREATED: ${{ needs.please.outputs.version }}
+          ASKED: ${{ inputs.version }}
+        run: |
+          number="${CREATED:-$ASKED}"
+          case "$number" in
+            [0-9]*.[0-9]*.[0-9]*) ;;
+            *) echo "no release number: '$number'" >&2; exit 1 ;;
+          esac
+          gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/v$number" --silent || {
+            echo "there is no tag v$number" >&2
+            exit 1
+          }
+          echo "number=$number" >>"$GITHUB_OUTPUT"
+
+  ci:
+    needs: version
+    if: ${{ !cancelled() && needs.version.result == 'success' }}
+    uses: ./.github/workflows/ci.yml
+
+  images:
+    needs: [version, ci]
+    if: ${{ !cancelled() && needs.ci.result == 'success' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    permissions:
+      contents: read
+      packages: write
+    strategy:
+      matrix:
+        image: [server, web, entry, demo]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: v${{ needs.version.outputs.number }}
+          persist-credentials: false
+      - id: meta
+        uses: docker/metadata-action@dc802804100637a589fabce1cb79ff13a1411302 # v6.2.0
+        with:
+          images: ghcr.io/ducdmdev/open-desk-${{ matrix.image }}
+          tags: |
+            type=semver,pattern={{version}},value=${{ needs.version.outputs.number }}
+            type=semver,pattern={{major}}.{{minor}},value=${{ needs.version.outputs.number }}
+            type=raw,value=latest
+          labels: |
+            org.opencontainers.image.licenses=MIT
+      - uses: docker/setup-qemu-action@99012661954931238ded8c8b007157a8430204e1 # v4.4.0
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+      - uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ github.token }}
+      - uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+        with:
+          context: .
+          file: deploy/Dockerfile
+          target: ${{ matrix.image }}
+          platforms: linux/amd64,linux/arm64
+          build-args: APP_VERSION=${{ needs.version.outputs.number }}
+          push: true
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
+          cache-from: type=gha,scope=${{ matrix.image }}
+          cache-to: type=gha,mode=max,scope=${{ matrix.image }}
+
+  npm:
+    needs: [version, images]
+    if: ${{ !cancelled() && needs.images.result == 'success' && vars.NPM_PUBLISH == 'true' }}
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: v${{ needs.version.outputs.number }}
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+      - run: npm publish --access public
+        working-directory: npm

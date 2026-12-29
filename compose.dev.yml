@@ -1,0 +1,78 @@
+# Local datastore for open-desk (`task dev`).
+name: open-desk-dev
+
+services:
+  desk-postgres:
+    image: postgres:18-trixie
+    container_name: ${OPENDESK_CONTAINER_PREFIX:-open-desk_}desk-postgres
+    environment:
+      POSTGRES_USER: desk
+      POSTGRES_PASSWORD: desk
+      POSTGRES_DB: desk
+    ports:
+      - "${OPENDESK_PG_PORT:-5443}:5432"
+    volumes:
+      - desk-postgres18-data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U desk -d desk"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  # Ticket attachments (screenshots and PDFs): the desk's file store, an S3-compatible MinIO on port 9110, started by
+  # `task dev`. The init container makes the private bucket and the server's user. Local keys, not secrets;
+  # .env.example names them.
+  desk-minio:
+    # pgsty/minio: a community fork that tracks upstream and keeps its command and health contract; MinIO Inc's own
+    # images reject anonymous pulls.
+    image: pgsty/minio:RELEASE.2026-08-04T00-00-00Z
+    container_name: ${OPENDESK_CONTAINER_PREFIX:-open-desk_}desk-minio
+    command: ["server", "/data"]
+    environment:
+      MINIO_ROOT_USER: desk-root
+      MINIO_ROOT_PASSWORD: desk-root-secret
+    ports:
+      - "${OPENDESK_MINIO_PORT:-9110}:9000"
+    volumes:
+      - desk-minio-data:/data
+    healthcheck:
+      test: ["CMD", "mc", "ready", "local"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  desk-minio-init:
+    image: pgsty/mc:RELEASE.2026-09-16T00-00-00Z
+    restart: "no"
+    depends_on:
+      desk-minio:
+        condition: service_healthy
+    environment:
+      S3_BUCKET: desk-attachments
+      S3_ACCESS_KEY: desk-local
+      S3_SECRET_KEY: desk-local-secret
+    entrypoint:
+      - sh
+      - -c
+      - |
+        set -eu
+        mc alias set local http://desk-minio:9000 desk-root desk-root-secret
+        mc mb --ignore-existing "local/$$S3_BUCKET"
+        mc anonymous set none "local/$$S3_BUCKET"
+        case "$$(mc version info "local/$$S3_BUCKET")" in
+          *"un-versioned"*) ;;
+          *) echo "desk-minio-init: bucket $$S3_BUCKET keeps object versions; use an unversioned bucket" >&2; exit 1 ;;
+        esac
+        printf '{"Version":"2012-10-17","Statement":[{"Effect":"Allow","Action":["s3:GetObject","s3:PutObject","s3:DeleteObject","s3:ListBucket","s3:GetBucketLocation"],"Resource":["arn:aws:s3:::%s","arn:aws:s3:::%s/*"]}]}' "$$S3_BUCKET" "$$S3_BUCKET" > /tmp/desk-attachments-policy.json
+        mc admin policy create local desk-attachments /tmp/desk-attachments-policy.json
+        mc admin user add local "$$S3_ACCESS_KEY" "$$S3_SECRET_KEY"
+        if ! mc admin policy attach local desk-attachments --user "$$S3_ACCESS_KEY"; then
+          case "$$(mc admin policy entities local --user "$$S3_ACCESS_KEY")" in
+            *desk-attachments*) ;;
+            *) echo "desk-minio-init: the policy desk-attachments is not attached to $$S3_ACCESS_KEY" >&2; exit 1 ;;
+          esac
+        fi
+
+volumes:
+  desk-postgres18-data:
+  desk-minio-data:

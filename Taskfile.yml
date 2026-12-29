@@ -1,0 +1,199 @@
+version: "3"
+
+tasks:
+  check:
+    desc: Types, Biome, layers, code rules and colours.
+    cmds:
+      - task: tsc:check:all
+      - task: lint:check
+      - task: lint:layers
+      - task: lint:rules
+      - task: lint:colors
+  tsc:check:all:
+    desc: Type-check the server and the web UI.
+    cmds:
+      - bun x tsc --noEmit -p tsconfig.json
+      - task: web:tsc
+  web:tsc:
+    desc: Type-check the web UI.
+    cmds: ["bun x tsc --noEmit -p web/tsconfig.json"]
+  lint:check:
+    desc: Biome lint and format check.
+    cmds: ["bun x biome check"]
+  lint:fix:
+    desc: Apply the fixes Biome can make.
+    cmds: ["bun x biome check --write"]
+  lint:layers:
+    desc: Fail on an import that crosses a layer the wrong way.
+    cmds: ["bun run ./scripts/lint/layers.ts"]
+  lint:rules:
+    desc: Code rules (ast-grep and pumped-fn lint).
+    cmds:
+      - bun x ast-grep scan
+      - bun run ./scripts/lint/pumped-lint.ts
+  lint:colors:
+    desc: Fail on a raw colour, palette class or old token name outside web/src/theme.
+    cmds: ["bun run ./scripts/lint/colors.ts"]
+
+  # `bun x` for binaries in node_modules/.bin — `task`-spawned shells don't
+  # inherit bun's node_modules/.bin PATH magic.
+  test:
+    desc: "The test suite, needs Docker (task test -- <file> for one spec)."
+    cmds: ["bun x vitest run {{.CLI_ARGS}}"]
+  test:browser:
+    desc: Board and UI component specs, and the first painted frame of the built UI, in headless Chromium.
+    cmds:
+      - "bun x vitest run --config web/vitest.browser.config.ts"
+      - "bun x vitest run --config vitest.paint.config.ts"
+  test:all:
+    desc: The test suite and the browser specs.
+    cmds:
+      - task: test
+      - task: test:browser
+
+  demo:build:
+    desc: Build the image of the demo as open-desk-demo:local.
+    cmds: ["docker build --file deploy/Dockerfile --target demo --tag open-desk-demo:local ."]
+  demo:
+    desc: Build and start the demo on http://localhost:5185.
+    deps: ["demo:build"]
+    cmds: ["docker run --rm --publish 127.0.0.1:5185:5185 open-desk-demo:local"]
+  test:demo:
+    desc: Build the demo, ship its fix and see its ticket close.
+    deps: ["demo:build"]
+    cmds:
+      - defer: "docker rm --force open-desk-try-demo"
+      - "docker run --detach --name open-desk-try-demo --publish 127.0.0.1:5185:5185 open-desk-demo:local"
+      - "bun run ./scripts/try-demo.ts"
+  test:install:
+    desc: Build the images, then install, back up, restore and start again a desk on this machine.
+    cmds: ["./scripts/try-install.sh"]
+
+  dev:
+    desc: The whole local stack with fake services (KEEP_DATA=1 keeps the data).
+    vars:
+      DESK_DC: docker compose -f compose.dev.yml
+      VOL: '{{if eq .KEEP_DATA "1"}}{{else}}-v{{end}}'
+    cmds:
+      - defer: "{{.DESK_DC}} down {{.VOL}} --remove-orphans"
+      - "{{.DESK_DC}} up -d --wait desk-postgres desk-minio"
+      - "{{.DESK_DC}} run --rm desk-minio-init"
+      - task: dev:github-app
+      - task: dev:project
+      - task: dev:apps
+  dev:apps:
+    desc: The processes of task dev.
+    internal: true
+    failfast: true
+    deps:
+      - task: dev:server
+      - task: dev:fake-victoria
+      - task: dev:fake-github-api
+      - task: dev:fake-idp
+      - task: dev:web
+  dev:github-app:
+    desc: A throwaway GitHub App key for the fake GitHub API, when .env names no app.
+    internal: true
+    dotenv: [".env"]
+    cmds: ["bun run ./scripts/dev-github-app.ts"]
+  dev:project:
+    desc: Apply examples/dev.yaml before the server starts.
+    internal: true
+    dotenv: [".env"]
+    cmds: ["bun run ./scripts/project.ts apply examples/dev.yaml"]
+  dev:server:
+    desc: The desk server, restarted on changes.
+    dotenv: [".github-app.local", ".env"]
+    cmds: ["bun run --watch ./src/main.ts"]
+  # The dev server proxies /api, /mcp, /health, /oauth, /otlp and /.well-known to DESK_PORT, so
+  # DESK_PUBLIC_URL is the Vite origin and the browser Origin matches the server's check.
+  dev:web:
+    desc: The web UI dev server (Vite) on the DESK_PUBLIC_URL port.
+    cmds: ["bun x vite --config web/vite.config.ts"]
+  dev:collector:
+    desc: The collector, restarted on changes (needs .env.collector).
+    dotenv: [".env.collector"]
+    cmds:
+      - 'mkdir -p "${DESK_COLLECTOR_STATE_DIR:?DESK_COLLECTOR_STATE_DIR is not set: copy .env.collector.example to .env.collector}"'
+      - "bun run --watch ./src/collector-main.ts"
+  dev:fake-idp:
+    desc: A fake GitHub sign-in provider (only with DESK_AUTH_PROVIDER=fake).
+    dotenv: [".env"]
+    cmds: ["bun run ./scripts/fake-github-oauth.ts"]
+  dev:fake-victoria:
+    desc: A fake VictoriaLogs and VictoriaTraces with recent sample errors.
+    cmds: ["bun run ./scripts/fake-victoria.ts"]
+  dev:fake-github-api:
+    desc: A fake GitHub REST API.
+    dotenv: [".github-app.local", ".env"]
+    cmds: ["bun run ./scripts/fake-github-api.ts"]
+
+  start:
+    desc: Run the desk server.
+    cmds: ["bun run ./src/main.ts"]
+  start:web:
+    desc: Run the built web server (after web:build and web:bundle).
+    cmds: ["bun run ./dist/web-main.js"]
+  start:collector:
+    desc: Run the collector.
+    cmds: ["bun run ./src/collector-main.ts"]
+  docs:images:
+    desc: "Make the pictures of docs/images from a running task demo (DESK_URL, default http://localhost:5185)."
+    cmds: ["bun run ./scripts/docs-images.ts"]
+  docs:cover:
+    desc: Make docs/images/cover.png, the cover of the README. It needs no running desk.
+    cmds: ["bun run ./scripts/docs-cover.ts"]
+  web:build:
+    desc: Build the web UI into dist/web.
+    cmds: ["bun x vite build --config web/vite.config.ts"]
+  web:bundle:
+    desc: Bundle the web server into dist/web-main.js.
+    cmds: ["bun build ./src/web-main.ts --target=bun --outfile ./dist/web-main.js"]
+
+  project:apply:
+    desc: "Apply a project file (task project:apply -- project.yaml [--dry-run] [--prune] [--weaken-privacy] [--as <login>] [--json])."
+    dotenv: [".env"]
+    silent: true
+    env:
+      DESK_CWD: "{{.USER_WORKING_DIR}}"
+    cmds: ["bun run ./scripts/project.ts apply {{.CLI_ARGS}}"]
+  project:export:
+    desc: "Write a project as a file (task project:export -- <KEY>)."
+    dotenv: [".env"]
+    silent: true
+    cmds: ["bun run ./scripts/project.ts export {{.CLI_ARGS}}"]
+
+  db:generate:
+    desc: Generate a migration from the schemas (NAME=<snake_case>).
+    dotenv: [".env"]
+    requires:
+      vars: [NAME]
+    cmds: ["bun x drizzle-kit generate --name {{.NAME}}"]
+  db:migrate:
+    desc: Apply pending migrations to DESK_DATABASE_URL.
+    dotenv: [".env"]
+    cmds: ["bun run ./scripts/migrate.ts"]
+  seed:demo:
+    desc: Add demo tickets to a local database.
+    dotenv: [".env"]
+    cmds: ["bun run ./scripts/seed-demo.ts"]
+  agent:preview:
+    desc: "Print the request the AI agent would send for a ticket, without sending it (task agent:preview -- <key>)."
+    dotenv: [".env"]
+    silent: true
+    cmds: ["bun run ./scripts/agent-preview.ts {{.CLI_ARGS}}"]
+  token:mint:
+    desc: "Mint, list or revoke a personal token (task token:mint -- --login <login>)."
+    dotenv: [".env"]
+    silent: true
+    cmds: ["bun run ./scripts/mint-token.ts {{.CLI_ARGS}}"]
+  attachments:sweep:
+    desc: Delete the objects of abandoned uploads and removed attachments.
+    dotenv: [".env"]
+    silent: true
+    cmds: ["bun run ./scripts/sweep-attachments.ts"]
+  attachments:verify:
+    desc: Compare attachment rows with the file store (exit 1 on a gap).
+    dotenv: [".env"]
+    silent: true
+    cmds: ["bun run ./scripts/verify-attachments.ts"]

@@ -1,0 +1,11 @@
+id: utility-testing-no-patch-globals
+message: 'Utility specs patch no global and spy on nothing: swap a dependency with `preset(atom, fake)`.'
+severity: error
+language: TypeScript
+files:
+  - '__tests__/utilities/**/*.spec.ts'
+rule:
+  any:
+    - pattern: vi.spyOn($$$ARGS)
+    - pattern: vi.useFakeTimers($$$)
+    - pattern: vi.useRealTimers($$$)

@@ -1,0 +1,33 @@
+{
+  "name": "open-desk",
+  "version": "0.1.0",
+  "description": "Starts a demo of open-desk, a self-hosted ticket desk that follows each error until its fix is live.",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "open-desk": "open-desk.mjs"
+  },
+  "files": [
+    "open-desk.mjs"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ducdmdev/open-desk.git",
+    "directory": "npm"
+  },
+  "homepage": "https://github.com/ducdmdev/open-desk#readme",
+  "bugs": "https://github.com/ducdmdev/open-desk/issues",
+  "keywords": [
+    "error-tracking",
+    "issue-tracker",
+    "self-hosted",
+    "mcp",
+    "opentelemetry",
+    "claude-code",
+    "codex",
+    "ai-agents"
+  ]
+}

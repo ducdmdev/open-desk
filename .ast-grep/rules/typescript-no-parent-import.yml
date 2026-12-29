@@ -1,0 +1,23 @@
+id: typescript-no-parent-import
+message: 'Import through a path alias (@desk/, @web/, @tests/, @scripts/), never through `../`.'
+severity: error
+language: TypeScript
+rule:
+  kind: string
+  regex: '^["'']\.\./'
+  any:
+    - inside: { kind: import_statement, field: source }
+    - inside: { kind: export_statement, field: source }
+    - inside: { kind: arguments, inside: { kind: call_expression, has: { field: function, regex: '^import$' } } }
+---
+id: typescript-no-parent-import-tsx
+message: 'Import through a path alias (@desk/, @web/, @tests/, @scripts/), never through `../`.'
+severity: error
+language: Tsx
+rule:
+  kind: string
+  regex: '^["'']\.\./'
+  any:
+    - inside: { kind: import_statement, field: source }
+    - inside: { kind: export_statement, field: source }
+    - inside: { kind: arguments, inside: { kind: call_expression, has: { field: function, regex: '^import$' } } }

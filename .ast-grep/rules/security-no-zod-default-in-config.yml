@@ -1,0 +1,11 @@
+id: security-no-zod-default-in-config
+message: 'Configuration fails at start when a value is missing: no `.default()` on it.'
+severity: error
+language: TypeScript
+files:
+  - 'src/config.ts'
+  - 'src/collector-config.ts'
+  - 'src/web-config.ts'
+  - 'src/resources/**/*.ts'
+rule:
+  pattern: $X.default($$$)

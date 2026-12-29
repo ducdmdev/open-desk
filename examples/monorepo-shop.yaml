@@ -1,0 +1,18 @@
+# yaml-language-server: $schema=../docs/project-file.schema.json
+# Two products in one repository, part 1 of 2: the shop takes every issue of acme/shop that no label sends elsewhere.
+# The other product is examples/monorepo-kiosk.yaml. See "Several projects in one repository" in docs/github.md.
+# Apply it:  task project:apply -- examples/monorepo-shop.yaml --dry-run
+version: 1
+project:
+  key: SHOP
+  name: Online shop
+  repositories: [acme/shop] # short for { name: acme/shop, issues: all }
+environments:
+  - key: production
+    name: Production
+    version:
+      url: https://shop.example.com/version
+      field: version
+    repository: acme/shop
+    closing: true
+    enabled: true

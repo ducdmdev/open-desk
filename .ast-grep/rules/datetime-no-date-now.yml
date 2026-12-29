@@ -1,0 +1,19 @@
+id: datetime-no-date-now
+message: 'Time comes from src/utilities/date.ts (`clock.nowMs()`), not from `Date.now()`.'
+severity: error
+language: TypeScript
+ignores:
+  - 'src/utilities/date.ts'
+  - '__tests__/**'
+  - 'web/__tests__/**'
+rule:
+  pattern: Date.now()
+---
+id: datetime-no-date-now-tsx
+message: 'Time comes from src/utilities/date.ts (`clock.nowMs()`), not from `Date.now()`.'
+severity: error
+language: Tsx
+ignores:
+  - 'web/__tests__/**'
+rule:
+  pattern: Date.now()

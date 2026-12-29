@@ -1,0 +1,237 @@
+name: open-desk
+
+x-service: &service
+  restart: unless-stopped
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: ['no-new-privileges:true']
+  logging:
+    driver: json-file
+    options: { max-size: 10m, max-file: '3' }
+
+x-desk-settings: &desk-settings
+  DESK_PUBLIC_URL: ${DESK_PUBLIC_URL:?DESK_PUBLIC_URL is not set in deploy/.env - run deploy/setup.sh}
+  DESK_SESSION_SECRET: ${DESK_SESSION_SECRET:?DESK_SESSION_SECRET is not set in deploy/.env - run deploy/setup.sh}
+  DESK_BOOTSTRAP_ADMIN_LOGIN: ${DESK_BOOTSTRAP_ADMIN_LOGIN:?DESK_BOOTSTRAP_ADMIN_LOGIN is not set in deploy/.env - the GitHub login of the first admin}
+  GITHUB_CLIENT_ID: ${GITHUB_CLIENT_ID:?GITHUB_CLIENT_ID is not set in deploy/.env - without a GitHub app nobody can sign in, see docs/github.md}
+  GITHUB_CLIENT_SECRET: ${GITHUB_CLIENT_SECRET:?GITHUB_CLIENT_SECRET is not set in deploy/.env - without a GitHub app nobody can sign in, see docs/github.md}
+  DESK_AUTH_PROVIDER: github
+  DESK_GITHUB_ALLOW_MODE: ${DESK_GITHUB_ALLOW_MODE:-list}
+  DESK_GITHUB_ORG: ${DESK_GITHUB_ORG:-}
+  DESK_GITHUB_ALLOWED_LOGINS: ${DESK_GITHUB_ALLOWED_LOGINS:-${DESK_BOOTSTRAP_ADMIN_LOGIN:-}}
+  GITHUB_OAUTH_BASE_URL: ${GITHUB_OAUTH_BASE_URL:-https://github.com}
+  GITHUB_API_BASE_URL: ${GITHUB_API_BASE_URL:-https://api.github.com}
+  GITHUB_APP_ID: ${GITHUB_APP_ID:-}
+  GITHUB_APP_PRIVATE_KEY: ${GITHUB_APP_PRIVATE_KEY:-}
+  ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+  DESK_PORT: '3600'
+  DESK_DATABASE_URL: postgresql://desk@postgres:5432/desk
+  DESK_TRUST_FORWARDED_FOR: 'true'
+  DESK_FEATURE_TELEMETRY_TOOLS: ${DESK_FEATURE_TELEMETRY_TOOLS:-}
+  DESK_ISSUE_SYNC_INTERVAL: ${DESK_ISSUE_SYNC_INTERVAL:-}
+  DESK_SCAN_ENABLED: 'true'
+  DESK_SCAN_INTERVAL: ${DESK_SCAN_INTERVAL:-60s}
+  DESK_SCAN_BACKFILL: ${DESK_SCAN_BACKFILL:-24h}
+  DESK_S3_ENDPOINT: http://store:9000
+  DESK_S3_BUCKET: desk-attachments
+  DESK_S3_ACCESS_KEY: desk-server
+  DESK_S3_SECRET_KEY: ${DESK_S3_SECRET_KEY:?DESK_S3_SECRET_KEY is not set in deploy/.env - run deploy/setup.sh}
+  DESK_ATTACHMENT_MAX_BYTES: ${DESK_ATTACHMENT_MAX_BYTES:-}
+  DESK_ATTACHMENTS_PER_TICKET: ${DESK_ATTACHMENTS_PER_TICKET:-}
+  DESK_DEPLOYMENT: ${DESK_DEPLOYMENT:-}
+
+services:
+  check:
+    <<: *service
+    image: ghcr.io/ducdmdev/open-desk-server:${DESK_VERSION:-0.1.0} # x-release-please-version
+    restart: 'no'
+    command: ['bun', 'check.js']
+    network_mode: none
+    healthcheck: { disable: true }
+    mem_limit: 256m
+    environment:
+      <<: *desk-settings
+      DESK_DB_PASSWORD: ${DESK_DB_PASSWORD:?DESK_DB_PASSWORD is not set in deploy/.env - run deploy/setup.sh}
+      DESK_STORE_ROOT_PASSWORD: ${DESK_STORE_ROOT_PASSWORD:?DESK_STORE_ROOT_PASSWORD is not set in deploy/.env - run deploy/setup.sh}
+      DESK_HTTP_PORT: ${DESK_HTTP_PORT:-80}
+      DESK_HTTPS_PORT: ${DESK_HTTPS_PORT:-443}
+
+  postgres:
+    <<: *service
+    image: postgres:18.6-trixie@sha256:e3d24f6906d0760bf4da0dae872415391ededefad23fd471c47dc53b0ddf3c42
+    user: postgres
+    environment:
+      POSTGRES_USER: desk
+      POSTGRES_DB: desk
+      POSTGRES_PASSWORD: ${DESK_DB_PASSWORD}
+      POSTGRES_INITDB_ARGS: --locale=C.UTF-8
+    volumes:
+      - db-data:/var/lib/postgresql
+    tmpfs: [/tmp, /var/run/postgresql]
+    shm_size: 256m
+    mem_limit: 1g
+    stop_grace_period: 60s
+    networks: [data]
+    depends_on:
+      check: { condition: service_completed_successfully }
+    healthcheck:
+      test: ['CMD', 'pg_isready', '-h', '127.0.0.1', '-U', 'desk', '-d', 'desk']
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 120s
+      start_interval: 2s
+
+  store-folder:
+    <<: *service
+    image: &store-image pgsty/minio:RELEASE.2026-08-04T00-00-00Z@sha256:b6bfe7239bfc83fb90d31612d9704d86039dd714f7904b3f1ad68f211e602372
+    restart: 'no'
+    user: '0:0'
+    cap_add: [CHOWN]
+    network_mode: none
+    entrypoint: ['chown', '1000:1000', '/data']
+    volumes:
+      - files-data:/data
+    mem_limit: 64m
+    depends_on:
+      check: { condition: service_completed_successfully }
+
+  store:
+    <<: *service
+    image: *store-image
+    user: '1000:1000'
+    command: ['server', '/data']
+    environment:
+      MINIO_ROOT_USER: desk-root
+      MINIO_ROOT_PASSWORD: ${DESK_STORE_ROOT_PASSWORD}
+      MINIO_BROWSER: 'off'
+      MC_CONFIG_DIR: /tmp/mc
+    volumes:
+      - files-data:/data
+    tmpfs: [/tmp]
+    mem_limit: 1g
+    networks: [data]
+    depends_on:
+      store-folder: { condition: service_completed_successfully }
+    healthcheck:
+      test: ['CMD', 'mc', 'ready', 'local']
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 60s
+      start_interval: 2s
+
+  store-init:
+    <<: *service
+    image: pgsty/mc:RELEASE.2026-09-16T00-00-00Z@sha256:cfc83108c3abb371f8fb84d99c1fdc88f8c237e022409b0081fb7c0a3be634dd
+    restart: 'no'
+    user: '1000:1000'
+    environment:
+      MC_CONFIG_DIR: /tmp/mc
+      ROOT_PASSWORD: ${DESK_STORE_ROOT_PASSWORD}
+      SECRET_KEY: ${DESK_S3_SECRET_KEY}
+    tmpfs: [/tmp]
+    mem_limit: 256m
+    networks: [data]
+    depends_on:
+      store: { condition: service_healthy }
+    entrypoint:
+      - sh
+      - -c
+      - |
+        set -eu
+        mc alias set desk http://store:9000 desk-root "$$ROOT_PASSWORD" >/dev/null
+        mc mb --ignore-existing desk/desk-attachments
+        mc anonymous set none desk/desk-attachments
+        case "$$(mc version info desk/desk-attachments)" in
+          *"un-versioned"*) ;;
+          *) echo "the bucket desk-attachments keeps object versions; use an unversioned bucket" >&2; exit 1 ;;
+        esac
+        printf '{"Version":"2012-10-17","Statement":[{"Effect":"Allow","Action":["s3:GetObject","s3:PutObject","s3:DeleteObject","s3:ListBucket","s3:GetBucketLocation"],"Resource":["arn:aws:s3:::desk-attachments","arn:aws:s3:::desk-attachments/*"]}]}' >/tmp/policy.json
+        mc admin policy create desk desk-attachments /tmp/policy.json
+        mc admin user add desk desk-server "$$SECRET_KEY"
+        if ! mc admin policy attach desk desk-attachments --user desk-server; then
+          case "$$(mc admin policy entities desk --user desk-server)" in
+            *desk-attachments*) ;;
+            *) echo "the policy desk-attachments is not attached to desk-server" >&2; exit 1 ;;
+          esac
+        fi
+
+  server:
+    <<: *service
+    image: ghcr.io/ducdmdev/open-desk-server:${DESK_VERSION:-0.1.0} # x-release-please-version
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+      target: server
+      args:
+        APP_VERSION: ${APP_VERSION:-}
+    environment:
+      <<: *desk-settings
+      PGPASSWORD: ${DESK_DB_PASSWORD}
+    tmpfs: [/tmp]
+    mem_limit: 1g
+    stop_grace_period: 20s
+    networks: [data, app, outside]
+    depends_on:
+      check: { condition: service_completed_successfully }
+      postgres: { condition: service_healthy }
+      store-init: { condition: service_completed_successfully }
+
+  web:
+    <<: *service
+    image: ghcr.io/ducdmdev/open-desk-web:${DESK_VERSION:-0.1.0} # x-release-please-version
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+      target: web
+      args:
+        APP_VERSION: ${APP_VERSION:-}
+    tmpfs: [/tmp]
+    mem_limit: 256m
+    networks: [app]
+    depends_on:
+      check: { condition: service_completed_successfully }
+
+  entry:
+    <<: *service
+    image: ghcr.io/ducdmdev/open-desk-entry:${DESK_VERSION:-0.1.0} # x-release-please-version
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+      target: entry
+    user: '1000:1000'
+    environment:
+      DESK_PUBLIC_URL: ${DESK_PUBLIC_URL}
+      DESK_HTTP_PORT: ${DESK_HTTP_PORT:-80}
+      DESK_HTTPS_PORT: ${DESK_HTTPS_PORT:-443}
+    ports:
+      - '${DESK_BIND:-127.0.0.1}:${DESK_HTTP_PORT:-80}:${DESK_HTTP_PORT:-80}'
+      - '${DESK_BIND:-127.0.0.1}:${DESK_HTTPS_PORT:-443}:${DESK_HTTPS_PORT:-443}'
+    volumes:
+      - entry-data:/data
+      - entry-config:/config
+    tmpfs: [/tmp]
+    mem_limit: 256m
+    networks: [app, outside]
+    depends_on:
+      server: { condition: service_healthy }
+      web: { condition: service_healthy }
+    healthcheck:
+      test: ['CMD', 'wget', '-q', '-O', '/dev/null', 'http://127.0.0.1:2019/config/']
+      interval: 15s
+      timeout: 5s
+      retries: 4
+      start_period: 30s
+      start_interval: 2s
+
+networks:
+  data: { internal: true }
+  app: { internal: true }
+  outside: {}
+
+volumes:
+  db-data:
+  files-data:
+  entry-data:
+  entry-config:

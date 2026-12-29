@@ -1,0 +1,44 @@
+name: open-desk-collector
+
+x-service: &service
+  image: ghcr.io/ducdmdev/open-desk-server:${DESK_VERSION:-0.1.0} # x-release-please-version
+  env_file: [collector.env]
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: ['no-new-privileges:true']
+  mem_limit: 512m
+  logging:
+    driver: json-file
+    options: { max-size: 10m, max-file: '3' }
+
+services:
+  check:
+    <<: *service
+    command: ['bun', 'check.js', 'collector']
+    network_mode: none
+    healthcheck: { disable: true }
+    environment:
+      DESK_COLLECTOR_STATE_DIR: /state
+      DESK_PORT: '3601'
+
+  collector:
+    <<: *service
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+      target: server
+      args:
+        APP_VERSION: ${APP_VERSION:-}
+    command: ['bun', 'collector.js']
+    restart: unless-stopped
+    environment:
+      DESK_COLLECTOR_STATE_DIR: /state
+      DESK_PORT: '3601'
+    volumes:
+      - state:/state
+    tmpfs: [/tmp]
+    depends_on:
+      check: { condition: service_completed_successfully }
+
+volumes:
+  state:

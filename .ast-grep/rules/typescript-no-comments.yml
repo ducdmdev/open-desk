@@ -1,0 +1,17 @@
+id: typescript-no-comments
+message: 'No code comments: names, types and structure explain the code. Only tool directives are allowed (biome-ignore with a reason, @ts-expect-error, ast-grep-ignore, /// <reference).'
+severity: error
+language: TypeScript
+rule:
+  kind: comment
+  not:
+    regex: '^(//|/\*)\s*(biome-ignore|@ts-expect-error|ast-grep-ignore)|^/// <reference'
+---
+id: typescript-no-comments-tsx
+message: 'No code comments: names, types and structure explain the code. Only tool directives are allowed (biome-ignore with a reason, @ts-expect-error, ast-grep-ignore, /// <reference).'
+severity: error
+language: Tsx
+rule:
+  kind: comment
+  not:
+    regex: '^(//|/\*)\s*(biome-ignore|@ts-expect-error|ast-grep-ignore)|^/// <reference'

@@ -1,0 +1,25 @@
+id: id-no-bare-uuid-import
+message: 'Ids come from src/utilities/id.ts; only that file imports `uuid`.'
+severity: error
+language: TypeScript
+ignores:
+  - 'src/utilities/id.ts'
+  - '__tests__/**'
+  - 'web/__tests__/**'
+rule:
+  kind: import_statement
+  has:
+    field: source
+    regex: '^["'']uuid["'']$'
+---
+id: id-no-bare-uuid-import-tsx
+message: 'Ids come from src/utilities/id.ts; only that file imports `uuid`.'
+severity: error
+language: Tsx
+ignores:
+  - 'web/__tests__/**'
+rule:
+  kind: import_statement
+  has:
+    field: source
+    regex: '^["'']uuid["'']$'

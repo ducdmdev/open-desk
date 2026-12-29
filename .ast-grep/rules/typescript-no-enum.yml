@@ -1,0 +1,13 @@
+id: typescript-no-enum
+message: 'Use a string-literal union or `z.enum`, not a TypeScript `enum`.'
+severity: error
+language: TypeScript
+rule:
+  kind: enum_declaration
+---
+id: typescript-no-enum-tsx
+message: 'Use a string-literal union or `z.enum`, not a TypeScript `enum`.'
+severity: error
+language: Tsx
+rule:
+  kind: enum_declaration

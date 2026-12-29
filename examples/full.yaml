@@ -1,0 +1,77 @@
+# yaml-language-server: $schema=../docs/project-file.schema.json
+# A web shop with two repositories, three environments, stored logs and traces, a collector next to a second
+# store, errors sent by the browser, ignore rules and rules for agents. Every host here is made up.
+# See what it would change:  task project:apply -- examples/full.yaml --dry-run
+version: 1
+project:
+  key: SHOP # permanent: the start of every ticket key (SHOP-1)
+  name: Online shop
+  description: The web shop with its catalogue, cart and checkout, and the service that takes the payments.
+  privacy: standard
+  repositories: [acme/shop, { name: acme/payments, issues: labelled }]
+  issueLabels: [shop]
+  areaLabels: [catalogue, cart, checkout, payments]
+  workRules: |
+    Write a failing test before a fix.
+    Name the ticket key in the title of the pull request.
+    Changes to payments need a second reviewer.
+  agent:
+    enabled: true
+    dailyLimitUsd: 2
+
+environments: # in order, first to closing
+  - key: dev
+    name: Dev
+    status: Ready on dev
+    repository: acme/shop
+  - key: staging
+    name: Staging
+    status: Ready on staging
+    version:
+      url: https://staging.shop.example.com/version
+      field: version
+      everyMinutes: 5
+      graceMinutes: 10
+    repository: acme/shop
+    enabled: true
+  - key: production
+    name: Production
+    version:
+      url: https://shop.example.com/version
+      field: version
+    repository: acme/shop
+    closing: true # a fix that is live here closes the ticket
+    enabled: true
+
+sources:
+  - key: shop-backend
+    name: Shop backend logs
+    kind: victoria
+    environment: production
+    services: [shop-backend, shop-payments]
+    settings:
+      environmentTag: production
+      logsUrl: http://victoria-logs.example.internal:9428
+      tracesUrl: http://victoria-traces.example.internal:10428
+      tracesUiUrl: https://traces.example.com
+  - key: shop-warehouse
+    name: Warehouse collector
+    kind: collector
+    environment: staging
+    settings:
+      environmentTag: staging
+      payload: redacted
+  - key: shop-web
+    name: Shop web (browser)
+    kind: http
+    environment: production
+    settings:
+      origins: [https://shop.example.com]
+
+ignore:
+  - message: "*ResizeObserver loop*"
+    reason: Browser noise, no effect for people
+  - service: shop-healthcheck
+    reason: The health check reports its own restarts
+  - environment: load-test
+    reason: Load tests make errors on purpose

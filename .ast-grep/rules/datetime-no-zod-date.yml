@@ -1,0 +1,8 @@
+id: datetime-no-zod-date
+message: 'Payloads carry ISO 8601 strings: use `z.iso.datetime()`, not `z.date()`.'
+severity: error
+language: TypeScript
+rule:
+  any:
+    - pattern: z.date()
+    - pattern: z.coerce.date()

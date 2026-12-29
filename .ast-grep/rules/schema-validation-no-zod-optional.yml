@@ -1,0 +1,9 @@
+id: schema-validation-no-zod-optional
+message: 'An optional field is `.nullish()`, not `.optional()`: JSON sends `null` for absence.'
+severity: error
+language: TypeScript
+rule:
+  pattern: $X.optional()
+constraints:
+  X:
+    regex: '^z[\s.]'

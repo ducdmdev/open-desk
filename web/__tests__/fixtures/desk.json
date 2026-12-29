@@ -1,0 +1,2794 @@
+{
+  "signedIn": {
+    "/api/agent": {
+      "status": 200,
+      "body": {
+        "hasApiKey": false,
+        "settings": {
+          "model": "claude-opus-5-6",
+          "dailyUsdCap": 5,
+          "custom": null
+        },
+        "settingsReadable": true,
+        "priceKnown": true,
+        "models": [
+          {
+            "model": "claude-fable-5-2",
+            "price": {
+              "input": 8,
+              "output": 40,
+              "cacheRead": 0.2,
+              "cacheWrite": 10
+            },
+            "effort": true,
+            "taskBudget": true
+          },
+          {
+            "model": "claude-opus-5-6",
+            "price": {
+              "input": 4,
+              "output": 20,
+              "cacheRead": 0.2,
+              "cacheWrite": 5
+            },
+            "effort": true,
+            "taskBudget": true
+          },
+          {
+            "model": "claude-opus-5-5",
+            "price": {
+              "input": 4,
+              "output": 20,
+              "cacheRead": 0.2,
+              "cacheWrite": 5
+            },
+            "effort": true,
+            "taskBudget": true
+          },
+          {
+            "model": "claude-sonnet-5-6",
+            "price": {
+              "input": 2,
+              "output": 10,
+              "cacheRead": 0.1,
+              "cacheWrite": 2.5
+            },
+            "effort": true,
+            "taskBudget": true
+          },
+          {
+            "model": "claude-sonnet-5-5",
+            "price": {
+              "input": 2,
+              "output": 10,
+              "cacheRead": 0.1,
+              "cacheWrite": 2.5
+            },
+            "effort": true,
+            "taskBudget": true
+          },
+          {
+            "model": "claude-haiku-5-5",
+            "price": {
+              "input": 0.1,
+              "output": 0.5,
+              "cacheRead": 0.01,
+              "cacheWrite": 0.125,
+              "long": {
+                "promptTokensOver": 100000,
+                "input": 0.5,
+                "output": 2.5,
+                "cacheRead": 0.05,
+                "cacheWrite": 0.625
+              }
+            },
+            "effort": true,
+            "taskBudget": true
+          }
+        ],
+        "spentUsd": 0,
+        "projects": [
+          {
+            "key": "DESK",
+            "name": "Default",
+            "agentEnabled": true,
+            "dailyUsdCap": null,
+            "spentUsd": 0,
+            "skipped": {
+              "agent_off": 0,
+              "daily_cap": 0,
+              "project_cap": 0,
+              "daily_cap_too_low": 0,
+              "project_cap_too_low": 0,
+              "unknown_price": 0,
+              "settings_unreadable": 0
+            }
+          }
+        ]
+      }
+    },
+    "/api/installation": {
+      "status": 200,
+      "body": {
+        "name": "open-desk",
+        "accent": "#0b7285"
+      }
+    },
+    "/api/me": {
+      "status": 200,
+      "body": {
+        "id": "01a2a245-d521-70b9-a570-24bb48221169",
+        "handle": "alice",
+        "displayName": "Alice Admin",
+        "email": "alice@example.test",
+        "role": "admin",
+        "githubLogin": "alice",
+        "avatarUrl": "https://avatars.example.test/alice.png",
+        "disabled": false,
+        "internalTeam": false,
+        "invitedAt": null,
+        "createdAt": "2026-12-23T09:40:15.262Z",
+        "via": "session",
+        "expiresAt": "2026-12-30T10:00:08.766Z",
+        "errorSourceId": null,
+        "githubVisible": false
+      }
+    },
+    "/api/me/board-views": {
+      "status": 200,
+      "body": {
+        "views": []
+      }
+    },
+    "/api/me/notifications": {
+      "status": 200,
+      "body": {
+        "notifications": [],
+        "unreadCount": 0,
+        "nextCursor": null
+      }
+    },
+    "/api/projects": {
+      "status": 200,
+      "body": {
+        "projects": [
+          {
+            "key": "DESK",
+            "name": "Default",
+            "description": null,
+            "isDefault": true,
+            "repos": [],
+            "areaLabels": [],
+            "issueLabels": [],
+            "workRules": null,
+            "privacy": "standard",
+            "agentEnabled": true,
+            "agentDailyUsdCap": null,
+            "revision": 1
+          }
+        ]
+      }
+    },
+    "/api/projects/DESK/environments": {
+      "status": 200,
+      "body": {
+        "revision": 1,
+        "environments": [
+          {
+            "id": "01a2a245-d519-7526-b9d7-2f139dfda3e8",
+            "project": "DESK",
+            "key": "dev",
+            "name": "Dev",
+            "position": 0,
+            "versionUrl": null,
+            "versionField": "appVersion",
+            "repo": "",
+            "isClosing": false,
+            "statusKey": "ready-on-dev",
+            "graceMs": 600000,
+            "pollIntervalMs": 300000,
+            "enabled": false,
+            "lastPolledAt": null,
+            "lastPollError": null,
+            "lastVersion": null
+          },
+          {
+            "id": "01a2a245-d519-7526-b9d7-3392271da4a8",
+            "project": "DESK",
+            "key": "staging",
+            "name": "Staging",
+            "position": 1,
+            "versionUrl": null,
+            "versionField": "appVersion",
+            "repo": "",
+            "isClosing": false,
+            "statusKey": "ready-on-staging",
+            "graceMs": 600000,
+            "pollIntervalMs": 300000,
+            "enabled": false,
+            "lastPolledAt": null,
+            "lastPollError": null,
+            "lastVersion": null
+          },
+          {
+            "id": "01a2a245-d519-7526-b9d7-34b78cd65584",
+            "project": "DESK",
+            "key": "production",
+            "name": "Production",
+            "position": 2,
+            "versionUrl": null,
+            "versionField": "appVersion",
+            "repo": "",
+            "isClosing": true,
+            "statusKey": null,
+            "graceMs": 600000,
+            "pollIntervalMs": 300000,
+            "enabled": false,
+            "lastPolledAt": null,
+            "lastPollError": null,
+            "lastVersion": null
+          }
+        ]
+      }
+    },
+    "/api/projects/DESK/error-sources": {
+      "status": 200,
+      "body": {
+        "errorSources": [
+          {
+            "id": "01a2a245-d529-706b-bc0a-11a597cf7adc",
+            "key": "local-fake",
+            "project": "DESK",
+            "displayName": "Local fake Victoria",
+            "kind": "victoria",
+            "environment": "dev",
+            "services": [],
+            "enabled": true,
+            "settings": {
+              "logsUrl": "http://127.0.0.1:3598",
+              "tracesUrl": "http://127.0.0.1:3598",
+              "environmentTag": "development"
+            },
+            "issues": null,
+            "createdAt": "2026-12-23T09:40:15.272Z",
+            "updatedAt": null,
+            "lastErrorAt": "2026-12-23T09:38:14.474Z",
+            "health": "healthy",
+            "revision": 1
+          }
+        ],
+        "kinds": [
+          {
+            "kind": "victoria",
+            "label": "VictoriaLogs and VictoriaTraces",
+            "offer": "I have VictoriaLogs or VictoriaTraces",
+            "offerHint": "The desk reads them every minute.",
+            "pulls": true,
+            "heartbeat": false,
+            "sourceTokens": false,
+            "protocol": "http",
+            "fields": [
+              {
+                "name": "logsUrl",
+                "label": "VictoriaLogs address",
+                "hint": "As the desk reaches it. 1 address is enough.",
+                "placeholder": "http://victoria-logs:9428"
+              },
+              {
+                "name": "tracesUrl",
+                "label": "VictoriaTraces address",
+                "hint": "1 address is enough.",
+                "placeholder": "http://victoria-traces:10428"
+              },
+              {
+                "name": "environmentTag",
+                "advanced": true,
+                "label": "Environment tag",
+                "hint": "Change it if your logs use another name.",
+                "placeholder": "production"
+              },
+              {
+                "name": "tracesUiUrl",
+                "advanced": true,
+                "label": "Trace viewer",
+                "hint": "Tickets then link to the trace.",
+                "placeholder": "https://traces.example.com"
+              },
+              {
+                "name": "grafana.url",
+                "advanced": true,
+                "label": "Grafana",
+                "hint": "AI clients then get links to Grafana. It needs all 3 fields.",
+                "placeholder": "https://grafana.example.com"
+              },
+              {
+                "name": "grafana.logsDatasourceUid",
+                "label": "Grafana UID of the logs",
+                "advanced": true
+              },
+              {
+                "name": "grafana.tracesDatasourceUid",
+                "label": "Grafana UID of the traces",
+                "advanced": true
+              }
+            ]
+          },
+          {
+            "kind": "collector",
+            "label": "Collector",
+            "offer": "A collector runs next to my logs",
+            "offerHint": "For logs that the desk cannot reach.",
+            "pulls": false,
+            "heartbeat": true,
+            "sourceTokens": false,
+            "protocol": "http",
+            "fields": [
+              {
+                "name": "environmentTag",
+                "advanced": true,
+                "label": "Environment tag",
+                "hint": "Change it if your logs use another name.",
+                "placeholder": "production"
+              },
+              {
+                "name": "payload",
+                "label": "What it sends",
+                "choices": [
+                  {
+                    "value": "redacted",
+                    "label": "Messages",
+                    "hint": "Personal data is hidden before they leave your network."
+                  },
+                  {
+                    "value": "structured",
+                    "label": "No messages",
+                    "hint": "Only fields, such as service, error code and version."
+                  }
+                ]
+              },
+              {
+                "name": "tracesUiUrl",
+                "advanced": true,
+                "label": "Trace viewer",
+                "hint": "Tickets then link to the trace.",
+                "placeholder": "https://traces.example.com"
+              }
+            ]
+          },
+          {
+            "kind": "http",
+            "label": "HTTP request",
+            "offer": "My program can send an HTTP request",
+            "offerHint": "You get a token and a line to paste. No library needed.",
+            "pulls": false,
+            "heartbeat": false,
+            "sourceTokens": true,
+            "protocol": "http",
+            "fields": [
+              {
+                "name": "origins",
+                "label": "Web pages that may send",
+                "advanced": true,
+                "hint": "For errors from browsers. Anyone can read the token there. It only reports errors.",
+                "placeholder": "https://shop.example.com"
+              }
+            ]
+          },
+          {
+            "kind": "otlp",
+            "label": "OpenTelemetry",
+            "offer": "My program uses OpenTelemetry",
+            "offerHint": "You get a token and 3 variables to set.",
+            "pulls": false,
+            "heartbeat": false,
+            "sourceTokens": true,
+            "protocol": "otlp",
+            "fields": [
+              {
+                "name": "origins",
+                "label": "Web pages that may send",
+                "advanced": true,
+                "hint": "For errors from browsers. Anyone can read the token there. It only reports errors.",
+                "placeholder": "https://shop.example.com"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "/api/release-environments": {
+      "status": 200,
+      "body": {
+        "environments": [
+          {
+            "id": "01a2a245-d519-7526-b9d7-2f139dfda3e8",
+            "project": "DESK",
+            "key": "dev",
+            "name": "Dev",
+            "position": 0,
+            "versionUrl": null,
+            "versionField": "appVersion",
+            "repo": "",
+            "isClosing": false,
+            "statusKey": "ready-on-dev",
+            "graceMs": 600000,
+            "pollIntervalMs": 300000,
+            "enabled": false,
+            "lastPolledAt": null,
+            "lastPollError": null,
+            "lastVersion": null
+          },
+          {
+            "id": "01a2a245-d519-7526-b9d7-3392271da4a8",
+            "project": "DESK",
+            "key": "staging",
+            "name": "Staging",
+            "position": 1,
+            "versionUrl": null,
+            "versionField": "appVersion",
+            "repo": "",
+            "isClosing": false,
+            "statusKey": "ready-on-staging",
+            "graceMs": 600000,
+            "pollIntervalMs": 300000,
+            "enabled": false,
+            "lastPolledAt": null,
+            "lastPollError": null,
+            "lastVersion": null
+          },
+          {
+            "id": "01a2a245-d519-7526-b9d7-34b78cd65584",
+            "project": "DESK",
+            "key": "production",
+            "name": "Production",
+            "position": 2,
+            "versionUrl": null,
+            "versionField": "appVersion",
+            "repo": "",
+            "isClosing": true,
+            "statusKey": null,
+            "graceMs": 600000,
+            "pollIntervalMs": 300000,
+            "enabled": false,
+            "lastPolledAt": null,
+            "lastPollError": null,
+            "lastVersion": null
+          }
+        ]
+      }
+    },
+    "/api/release-tracking/rules": {
+      "status": 200,
+      "body": {
+        "rules": [],
+        "revision": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      }
+    },
+    "/api/ticket-templates": {
+      "status": 200,
+      "body": {
+        "templates": [
+          {
+            "type": "bug",
+            "label": "Bug",
+            "description": "Something does not work as expected.",
+            "sections": [
+              {
+                "id": "current_situation",
+                "field": "summary",
+                "label": "Current situation",
+                "required": true,
+                "input": "text",
+                "help": "What happens now, in plain words.",
+                "placeholder": "What do you see, and where?"
+              },
+              {
+                "id": "steps_to_reproduce",
+                "field": "reproduction",
+                "label": "Steps to reproduce",
+                "required": true,
+                "input": "text",
+                "help": "Numbered steps to the problem. Use test data.",
+                "placeholder": "1. Open the page\n2. Press the button"
+              },
+              {
+                "id": "expected_result",
+                "field": "expectedResult",
+                "label": "Expected result",
+                "required": true,
+                "input": "text",
+                "help": "What should happen instead.",
+                "placeholder": "What did you expect to see?"
+              },
+              {
+                "id": "environments",
+                "field": "environments",
+                "label": "Environments",
+                "required": false,
+                "input": "list",
+                "help": "Where it happens.",
+                "placeholder": "dev, staging, production"
+              },
+              {
+                "id": "component",
+                "field": "component",
+                "label": "Component",
+                "required": false,
+                "input": "line",
+                "help": "The part of the product this is about.",
+                "placeholder": "For example: billing, login, scheduler"
+              },
+              {
+                "id": "severity",
+                "field": "severity",
+                "label": "Severity",
+                "required": false,
+                "input": "severity",
+                "help": "S1 is the most severe, S4 the least.",
+                "placeholder": "S3"
+              }
+            ]
+          },
+          {
+            "type": "feature",
+            "label": "Feature",
+            "description": "Something new, or a change to the product.",
+            "sections": [
+              {
+                "id": "problem",
+                "field": "summary",
+                "label": "Problem or need",
+                "required": true,
+                "input": "text",
+                "help": "Who needs this and why.",
+                "placeholder": "What is hard or missing today?"
+              },
+              {
+                "id": "desired_outcome",
+                "field": "expectedResult",
+                "label": "Desired outcome",
+                "required": true,
+                "input": "text",
+                "help": "What the product should do then.",
+                "placeholder": "What should be possible afterwards?"
+              },
+              {
+                "id": "acceptance_criteria",
+                "field": "acceptanceCriteria",
+                "label": "Acceptance criteria",
+                "required": true,
+                "input": "text",
+                "help": "Checks that show it is done. 1 per line.",
+                "placeholder": "- The list can be exported\n- The export has all rows"
+              },
+              {
+                "id": "component",
+                "field": "component",
+                "label": "Component",
+                "required": false,
+                "input": "line",
+                "help": "The part of the product this is about.",
+                "placeholder": "For example: billing, login, scheduler"
+              }
+            ]
+          },
+          {
+            "type": "task",
+            "label": "Task",
+            "description": "Work that is no bug and no feature.",
+            "sections": [
+              {
+                "id": "what_to_do",
+                "field": "summary",
+                "label": "What to do",
+                "required": true,
+                "input": "text",
+                "help": "The work to be done.",
+                "placeholder": "Describe the work."
+              },
+              {
+                "id": "definition_of_done",
+                "field": "acceptanceCriteria",
+                "label": "Definition of done",
+                "required": true,
+                "input": "text",
+                "help": "How to know it is done. 1 per line.",
+                "placeholder": "- The change is merged\n- The runbook is updated"
+              },
+              {
+                "id": "component",
+                "field": "component",
+                "label": "Component",
+                "required": false,
+                "input": "line",
+                "help": "The part of the product this is about.",
+                "placeholder": "For example: billing, login, scheduler"
+              }
+            ]
+          }
+        ],
+        "title": {
+          "help": "Write 1 line, without names. Capitalise only the first word."
+        },
+        "repositories": null,
+        "attachments": { "maxBytes": 1000000, "perTicket": 20 }
+      }
+    },
+    "/api/tickets?closedOnBoard=true&sort=updated&direction=desc&limit=200": {
+      "status": 200,
+      "body": { "tickets": [], "total": 0, "limit": 200, "offset": 0 }
+    },
+    "/api/tickets?boardVisibility=archive&sort=updated&direction=desc&limit=20&offset=0&bodies=false": {
+      "status": 200,
+      "body": {
+        "tickets": [
+          {
+            "id": "01a2a24a-018e-737d-8860-7b3f6fe16671",
+            "key": "DESK-15",
+            "number": 15,
+            "title": "mail-send: SMTP 421 retried without backoff",
+            "status": {
+              "key": "declined",
+              "name": "Declined",
+              "category": "done",
+              "color": "#f59e0b"
+            },
+            "severity": "S3",
+            "priority": null,
+            "assignee": null,
+            "assignees": [],
+            "author": {
+              "kind": "system",
+              "userId": null,
+              "handle": null,
+              "githubLogin": null
+            },
+            "summary": "Mail sending retried immediately on SMTP 421 and hit the provider rate limit.",
+            "environments": ["production"],
+            "evidence": null,
+            "suspectedRootCause": null,
+            "component": null,
+            "reproduction": null,
+            "suggestedFix": null,
+            "expectedResult": null,
+            "acceptanceCriteria": null,
+            "type": null,
+            "confidence": null,
+            "triageModel": null,
+            "fingerprintId": null,
+            "fingerprintRef": null,
+            "canonicalTicketId": null,
+            "canonicalKey": null,
+            "labels": ["demo"],
+            "project": {
+              "key": "DESK",
+              "name": "Default"
+            },
+            "regressedAt": null,
+            "githubIssueNumber": null,
+            "githubIssueUrl": null,
+            "source": "desk",
+            "githubRepo": null,
+            "githubLabels": [],
+            "releaseTracking": "auto",
+            "releaseTracked": {
+              "tracked": true,
+              "by": "default",
+              "rulePosition": null,
+              "ruleSummary": null
+            },
+            "releaseTrackingBy": null,
+            "closedAt": "2026-12-23T10:00:03.973Z",
+            "createdAt": "2026-12-23T09:44:48.782Z",
+            "createdBy": "system",
+            "updatedAt": "2026-12-23T10:00:03.973Z",
+            "updatedBy": "01a2a245-d521-70b9-a570-24bb48221169",
+            "occurrences": null,
+            "pullRequest": null,
+            "lifecycle": null
+          }
+        ],
+        "total": 1,
+        "limit": 50,
+        "offset": 0
+      }
+    },
+    "/api/tickets?limit=200&sort=updated&direction=desc&boardVisibility=column&view=board&offset=0": {
+      "status": 200,
+      "body": {
+        "tickets": [
+          {
+            "id": "01a2a24a-01d6-74fc-9468-d91621c510c7",
+            "key": "DESK-18",
+            "number": 18,
+            "title": "Kiosk idle screen stays on after checkout",
+            "status": {
+              "key": "backlog",
+              "name": "Backlog",
+              "category": "open",
+              "color": "#64748b"
+            },
+            "severity": null,
+            "priority": null,
+            "assignee": null,
+            "assignees": [],
+            "author": {
+              "kind": "github",
+              "userId": null,
+              "handle": null,
+              "githubLogin": "carol"
+            },
+            "summary": null,
+            "environments": [],
+            "evidence": null,
+            "suspectedRootCause": null,
+            "component": null,
+            "reproduction": null,
+            "suggestedFix": null,
+            "expectedResult": null,
+            "acceptanceCriteria": null,
+            "type": null,
+            "confidence": null,
+            "triageModel": null,
+            "fingerprintId": null,
+            "fingerprintRef": null,
+            "canonicalTicketId": null,
+            "canonicalKey": null,
+            "labels": ["demo"],
+            "project": {
+              "key": "DESK",
+              "name": "Default"
+            },
+            "regressedAt": null,
+            "githubIssueNumber": null,
+            "githubIssueUrl": null,
+            "source": "github",
+            "githubRepo": "acme/kiosk",
+            "githubLabels": ["bug"],
+            "releaseTracking": "auto",
+            "releaseTracked": {
+              "tracked": true,
+              "by": "default",
+              "rulePosition": null,
+              "ruleSummary": null
+            },
+            "releaseTrackingBy": null,
+            "closedAt": null,
+            "createdAt": "2026-12-23T09:44:48.853Z",
+            "createdBy": "github",
+            "updatedAt": "2026-12-23T09:44:48.862Z",
+            "updatedBy": "github",
+            "occurrences": null,
+            "pullRequest": null,
+            "lifecycle": null
+          },
+          {
+            "id": "01a2a24a-01b0-7078-bb9e-423cfa7f886a",
+            "key": "DESK-17",
+            "number": 17,
+            "title": "Document the list filters of the MCP server",
+            "status": {
+              "key": "in-progress",
+              "name": "In progress",
+              "category": "active",
+              "color": "#6366f1"
+            },
+            "severity": null,
+            "priority": null,
+            "assignee": null,
+            "assignees": [],
+            "author": {
+              "kind": "github",
+              "userId": null,
+              "handle": null,
+              "githubLogin": "bob"
+            },
+            "summary": null,
+            "environments": [],
+            "evidence": null,
+            "suspectedRootCause": null,
+            "component": null,
+            "reproduction": null,
+            "suggestedFix": null,
+            "expectedResult": null,
+            "acceptanceCriteria": null,
+            "type": null,
+            "confidence": null,
+            "triageModel": null,
+            "fingerprintId": null,
+            "fingerprintRef": null,
+            "canonicalTicketId": null,
+            "canonicalKey": null,
+            "labels": ["demo"],
+            "project": {
+              "key": "DESK",
+              "name": "Default"
+            },
+            "regressedAt": null,
+            "githubIssueNumber": null,
+            "githubIssueUrl": null,
+            "source": "github",
+            "githubRepo": "acme/shop",
+            "githubLabels": ["documentation"],
+            "releaseTracking": "auto",
+            "releaseTracked": {
+              "tracked": true,
+              "by": "default",
+              "rulePosition": null,
+              "ruleSummary": null
+            },
+            "releaseTrackingBy": null,
+            "closedAt": null,
+            "createdAt": "2026-12-23T09:44:48.815Z",
+            "createdBy": "github",
+            "updatedAt": "2026-12-23T09:44:48.849Z",
+            "updatedBy": "github",
+            "occurrences": null,
+            "pullRequest": null,
+            "lifecycle": null
+          },
+          {
+            "id": "01a2a24a-01a3-76f4-ac6f-81de7dfe6dd2",
+            "key": "DESK-16",
+            "number": 16,
+            "title": "Order export drops the last order of the day",
+            "status": {
+              "key": "backlog",
+              "name": "Backlog",
+              "category": "open",
+              "color": "#64748b"
+            },
+            "severity": null,
+            "priority": null,
+            "assignee": null,
+            "assignees": [],
+            "author": {
+              "kind": "github",
+              "userId": "01a2a245-d521-70b9-a570-24bb48221169",
+              "handle": "alice",
+              "githubLogin": "alice"
+            },
+            "summary": null,
+            "environments": [],
+            "evidence": null,
+            "suspectedRootCause": null,
+            "component": null,
+            "reproduction": null,
+            "suggestedFix": null,
+            "expectedResult": null,
+            "acceptanceCriteria": null,
+            "type": null,
+            "confidence": null,
+            "triageModel": null,
+            "fingerprintId": null,
+            "fingerprintRef": null,
+            "canonicalTicketId": null,
+            "canonicalKey": null,
+            "labels": ["demo"],
+            "project": {
+              "key": "DESK",
+              "name": "Default"
+            },
+            "regressedAt": null,
+            "githubIssueNumber": null,
+            "githubIssueUrl": null,
+            "source": "github",
+            "githubRepo": "acme/shop",
+            "githubLabels": ["bug", "frontend"],
+            "releaseTracking": "auto",
+            "releaseTracked": {
+              "tracked": true,
+              "by": "default",
+              "rulePosition": null,
+              "ruleSummary": null
+            },
+            "releaseTrackingBy": null,
+            "closedAt": null,
+            "createdAt": "2026-12-23T09:44:48.802Z",
+            "createdBy": "github",
+            "updatedAt": "2026-12-23T09:44:48.802Z",
+            "updatedBy": "github",
+            "occurrences": null,
+            "pullRequest": null,
+            "lifecycle": null
+          },
+          {
+            "id": "01a2a24a-0157-726c-9f1f-7dbe6c99ee19",
+            "key": "DESK-14",
+            "number": 14,
+            "title": "frontend: tooltip overlaps the save button in settings",
+            "status": {
+              "key": "ready-on-dev",
+              "name": "Ready on dev",
+              "category": "active",
+              "color": "#a855f7"
+            },
+            "severity": "S4",
+            "priority": null,
+            "assignee": null,
+            "assignees": [],
+            "author": {
+              "kind": "system",
+              "userId": null,
+              "handle": null,
+              "githubLogin": null
+            },
+            "summary": "A tooltip stays visible after the pointer leaves and covers the save button.",
+            "environments": ["staging"],
+            "evidence": null,
+            "suspectedRootCause": null,
+            "component": null,
+            "reproduction": null,
+            "suggestedFix": null,
+            "expectedResult": null,
+            "acceptanceCriteria": null,
+            "type": null,
+            "confidence": null,
+            "triageModel": null,
+            "fingerprintId": null,
+            "fingerprintRef": null,
+            "canonicalTicketId": null,
+            "canonicalKey": null,
+            "labels": ["demo", "ui"],
+            "project": {
+              "key": "DESK",
+              "name": "Default"
+            },
+            "regressedAt": null,
+            "githubIssueNumber": null,
+            "githubIssueUrl": null,
+            "source": "desk",
+            "githubRepo": null,
+            "githubLabels": [],
+            "releaseTracking": "auto",
+            "releaseTracked": {
+              "tracked": true,
+              "by": "default",
+              "rulePosition": null,
+              "ruleSummary": null
+            },
+            "releaseTrackingBy": null,
+            "closedAt": null,
+            "createdAt": "2026-12-23T09:44:48.726Z",
+            "createdBy": "system",
+            "updatedAt": "2026-12-23T09:44:48.774Z",
+            "updatedBy": "system",
+            "occurrences": null,
+            "pullRequest": null,
+            "lifecycle": null
+          },
+          {
+            "id": "01a2a24a-012a-7538-b50e-c8613580a157",
+            "key": "DESK-13",
+            "number": 13,
+            "title": "GET /customers: slow query over 5 s on fuzzy match",
+            "status": {
+              "key": "in-progress",
+              "name": "In progress",
+              "category": "active",
+              "color": "#6366f1"
+            },
+            "severity": "S2",
+            "priority": null,
+            "assignee": null,
+            "assignees": [],
+            "author": {
+              "kind": "system",
+              "userId": null,
+              "handle": null,
+              "githubLogin": null
+            },
+            "summary": "Fuzzy search on the customer list exceeds the 5 s span budget for shops with many records.",
+            "environments": ["production"],
+            "evidence": null,
+            "suspectedRootCause": null,
+            "component": null,
+            "reproduction": null,
+            "suggestedFix": null,
+            "expectedResult": null,
+            "acceptanceCriteria": null,
+            "type": null,
+            "confidence": null,
+            "triageModel": null,
+            "fingerprintId": null,
+            "fingerprintRef": null,
+            "canonicalTicketId": null,
+            "canonicalKey": null,
+            "labels": ["demo", "performance"],
+            "project": {
+              "key": "DESK",
+              "name": "Default"
+            },
+            "regressedAt": null,
+            "githubIssueNumber": null,
+            "githubIssueUrl": null,
+            "source": "desk",
+            "githubRepo": null,
+            "githubLabels": [],
+            "releaseTracking": "auto",
+            "releaseTracked": {
+              "tracked": true,
+              "by": "default",
+              "rulePosition": null,
+              "ruleSummary": null
+            },
+            "releaseTrackingBy": null,
+            "closedAt": null,
+            "createdAt": "2026-12-23T09:44:48.68Z",
+            "createdBy": "system",
+            "updatedAt": "2026-12-23T09:44:48.715Z",
+            "updatedBy": "github",
+            "occurrences": null,
+            "pullRequest": null,
+            "lifecycle": null
+          },
+          {
+            "id": "01a2a24a-010c-77d1-9133-520874083679",
+            "key": "DESK-12",
+            "number": 12,
+            "title": "auth-refresh-session: undefined session after token expiry",
+            "status": {
+              "key": "backlog",
+              "name": "Backlog",
+              "category": "open",
+              "color": "#64748b"
+            },
+            "severity": "S1",
+            "priority": "P1",
+            "assignee": null,
+            "assignees": [],
+            "author": {
+              "kind": "system",
+              "userId": null,
+              "handle": null,
+              "githubLogin": null
+            },
+            "summary": "Users whose refresh token expired overnight get a blank screen instead of the login page.",
+            "environments": ["development", "production", "staging"],
+            "evidence": {
+              "excerpt": "2026-11-12T21:04:11.392Z ERROR auth-refresh-session failed\n  code=AUTH_REFRESH_EXPIRED tenant=<redacted> session=<redacted>\n  TypeError: Cannot read properties of undefined (reading \"expiresAt\")\n    at refreshSession (src/auth/refresh-session.ts:88:31)\n    at runOperation (src/runtime/run-operation.ts:142:12)",
+              "traceIds": ["4bf92f3577b34da6a3ce929d0e0e4736", "00f067aa0ba902b7a3ce929d0e0e4736"],
+              "errorCode": "AUTH_REFRESH_EXPIRED",
+              "exceptionType": "TypeError"
+            },
+            "suspectedRootCause": "Probably the session of a user whose refresh token expired was already removed by the nightly cleanup, and the refresh step does not handle a missing session.",
+            "component": null,
+            "reproduction": "1. Sign in.\n2. Expire the refresh token and run the session cleanup.\n3. Reload the app.",
+            "suggestedFix": null,
+            "expectedResult": "A user whose refresh token expired is sent to the login page instead of seeing a blank screen.",
+            "acceptanceCriteria": null,
+            "type": null,
+            "confidence": "medium",
+            "triageModel": "claude-opus-5-5",
+            "fingerprintId": null,
+            "fingerprintRef": null,
+            "canonicalTicketId": null,
+            "canonicalKey": null,
+            "labels": ["auth", "demo"],
+            "project": {
+              "key": "DESK",
+              "name": "Default"
+            },
+            "regressedAt": null,
+            "githubIssueNumber": null,
+            "githubIssueUrl": null,
+            "source": "desk",
+            "githubRepo": null,
+            "githubLabels": [],
+            "releaseTracking": "auto",
+            "releaseTracked": {
+              "tracked": true,
+              "by": "default",
+              "rulePosition": null,
+              "ruleSummary": null
+            },
+            "releaseTrackingBy": null,
+            "closedAt": null,
+            "createdAt": "2026-12-23T09:44:48.651Z",
+            "createdBy": "system",
+            "updatedAt": "2026-12-23T09:44:48.673Z",
+            "updatedBy": "system",
+            "occurrences": null,
+            "pullRequest": null,
+            "lifecycle": null
+          },
+          {
+            "id": "01a2a24a-00d8-73eb-a902-1fda379d47bc",
+            "key": "DESK-11",
+            "number": 11,
+            "title": "invoice-export: PDF render fails for long line items",
+            "status": {
+              "key": "ready",
+              "name": "Ready",
+              "category": "open",
+              "color": "#0ea5e9"
+            },
+            "severity": "S2",
+            "priority": "P2",
+            "assignee": null,
+            "assignees": [],
+            "author": {
+              "kind": "system",
+              "userId": null,
+              "handle": null,
+              "githubLogin": null
+            },
+            "summary": "Invoice export returns 500 when a line item description exceeds the template width.",
+            "environments": ["production", "staging"],
+            "evidence": null,
+            "suspectedRootCause": null,
+            "component": null,
+            "reproduction": null,
+            "suggestedFix": null,
+            "expectedResult": null,
+            "acceptanceCriteria": null,
+            "type": null,
+            "confidence": null,
+            "triageModel": null,
+            "fingerprintId": null,
+            "fingerprintRef": null,
+            "canonicalTicketId": null,
+            "canonicalKey": null,
+            "labels": ["demo"],
+            "project": {
+              "key": "DESK",
+              "name": "Default"
+            },
+            "regressedAt": null,
+            "githubIssueNumber": null,
+            "githubIssueUrl": null,
+            "source": "desk",
+            "githubRepo": null,
+            "githubLabels": [],
+            "releaseTracking": "auto",
+            "releaseTracked": {
+              "tracked": true,
+              "by": "default",
+              "rulePosition": null,
+              "ruleSummary": null
+            },
+            "releaseTrackingBy": null,
+            "closedAt": null,
+            "createdAt": "2026-12-23T09:44:48.598Z",
+            "createdBy": "system",
+            "updatedAt": "2026-12-23T09:44:48.637Z",
+            "updatedBy": "github",
+            "occurrences": null,
+            "pullRequest": null,
+            "lifecycle": null
+          },
+          {
+            "id": "01a2a24a-00c2-753c-9286-b65422a6b4d1",
+            "key": "DESK-10",
+            "number": 10,
+            "title": "calendar-sync: provider timeout on weekly import",
+            "status": {
+              "key": "backlog",
+              "name": "Backlog",
+              "category": "open",
+              "color": "#64748b"
+            },
+            "severity": "S3",
+            "priority": null,
+            "assignee": null,
+            "assignees": [],
+            "author": {
+              "kind": "system",
+              "userId": null,
+              "handle": null,
+              "githubLogin": null
+            },
+            "summary": "The weekly calendar import times out for large shops and retries until the job window closes.",
+            "environments": ["production"],
+            "evidence": null,
+            "suspectedRootCause": null,
+            "component": null,
+            "reproduction": null,
+            "suggestedFix": null,
+            "expectedResult": null,
+            "acceptanceCriteria": null,
+            "type": null,
+            "confidence": null,
+            "triageModel": null,
+            "fingerprintId": null,
+            "fingerprintRef": null,
+            "canonicalTicketId": null,
+            "canonicalKey": null,
+            "labels": ["demo"],
+            "project": {
+              "key": "DESK",
+              "name": "Default"
+            },
+            "regressedAt": null,
+            "githubIssueNumber": null,
+            "githubIssueUrl": null,
+            "source": "desk",
+            "githubRepo": null,
+            "githubLabels": [],
+            "releaseTracking": "auto",
+            "releaseTracked": {
+              "tracked": true,
+              "by": "default",
+              "rulePosition": null,
+              "ruleSummary": null
+            },
+            "releaseTrackingBy": null,
+            "closedAt": null,
+            "createdAt": "2026-12-23T09:44:48.575Z",
+            "createdBy": "system",
+            "updatedAt": "2026-12-23T09:44:48.575Z",
+            "updatedBy": "system",
+            "occurrences": null,
+            "pullRequest": null,
+            "lifecycle": null
+          },
+          {
+            "id": "01a2a245-d648-74eb-ad1b-36bd90222aa5",
+            "key": "DESK-9",
+            "number": 9,
+            "title": "action.order.add-note: ORDER_ADD-NOTE_FAILED",
+            "status": {
+              "key": "backlog",
+              "name": "Backlog",
+              "category": "open",
+              "color": "#64748b"
+            },
+            "severity": null,
+            "priority": null,
+            "assignee": null,
+            "assignees": [],
+            "author": {
+              "kind": "system",
+              "userId": null,
+              "handle": null,
+              "githubLogin": null
+            },
+            "summary": "Created by ingest from a span error in shop-frontend on dev.",
+            "environments": ["dev"],
+            "evidence": {
+              "excerpt": "order note failed for patient Erika Mustermann (A123456789) | cause: invalid_type at patient.lastName; invalid_format at patient.birthDate",
+              "traceIds": ["b8c186eb68b144aa3c17f25ea8019402"],
+              "errorCode": "ORDER_ADD-NOTE_FAILED",
+              "exceptionType": "Error"
+            },
+            "suspectedRootCause": null,
+            "component": null,
+            "reproduction": null,
+            "suggestedFix": null,
+            "expectedResult": null,
+            "acceptanceCriteria": null,
+            "type": null,
+            "confidence": null,
+            "triageModel": null,
+            "fingerprintId": "01a2a245-d63a-708e-9472-26dfe621f50e",
+            "fingerprintRef": "ed-e266438e9a2a1b37",
+            "canonicalTicketId": null,
+            "canonicalKey": null,
+            "labels": [],
+            "project": {
+              "key": "DESK",
+              "name": "Default"
+            },
+            "regressedAt": null,
+            "githubIssueNumber": null,
+            "githubIssueUrl": null,
+            "source": "error",
+            "githubRepo": null,
+            "githubLabels": [],
+            "releaseTracking": "auto",
+            "releaseTracked": {
+              "tracked": true,
+              "by": "default",
+              "rulePosition": null,
+              "ruleSummary": null
+            },
+            "releaseTrackingBy": null,
+            "closedAt": null,
+            "createdAt": "2026-12-23T09:40:15.559Z",
+            "createdBy": "system",
+            "updatedAt": "2026-12-23T09:40:15.559Z",
+            "updatedBy": "system",
+            "occurrences": {
+              "count": 1,
+              "firstSeenAt": "2026-12-23T09:09:14.474Z",
+              "lastSeenAt": "2026-12-23T09:09:14.474Z"
+            },
+            "pullRequest": null,
+            "lifecycle": null
+          },
+          {
+            "id": "01a2a245-d61a-729b-905f-deca5b8d8f5b",
+            "key": "DESK-8",
+            "number": 8,
+            "title": "flow.roles-deactivate: ROLES-DEACTIVATE_CONFLICT_IN-USE",
+            "status": {
+              "key": "backlog",
+              "name": "Backlog",
+              "category": "open",
+              "color": "#64748b"
+            },
+            "severity": null,
+            "priority": null,
+            "assignee": null,
+            "assignees": [],
+            "author": {
+              "kind": "system",
+              "userId": null,
+              "handle": null,
+              "githubLogin": null
+            },
+            "summary": "Created by ingest from a span error in shop-backend on dev.",
+            "environments": ["dev"],
+            "evidence": {
+              "excerpt": "role still assigned",
+              "traceIds": ["d0e3a80d8ad366cc5e391470ca231624"],
+              "errorCode": null,
+              "exceptionType": "ROLES-DEACTIVATE_CONFLICT_IN-USE"
+            },
+            "suspectedRootCause": null,
+            "component": null,
+            "reproduction": null,
+            "suggestedFix": null,
+            "expectedResult": null,
+            "acceptanceCriteria": null,
+            "type": null,
+            "confidence": null,
+            "triageModel": null,
+            "fingerprintId": "01a2a245-d612-739a-81f5-97e634a781b9",
+            "fingerprintRef": "ed-18ba5129997aa670",
+            "canonicalTicketId": null,
+            "canonicalKey": null,
+            "labels": [],
+            "project": {
+              "key": "DESK",
+              "name": "Default"
+            },
+            "regressedAt": null,
+            "githubIssueNumber": null,
+            "githubIssueUrl": null,
+            "source": "error",
+            "githubRepo": null,
+            "githubLabels": [],
+            "releaseTracking": "auto",
+            "releaseTracked": {
+              "tracked": true,
+              "by": "default",
+              "rulePosition": null,
+              "ruleSummary": null
+            },
+            "releaseTrackingBy": null,
+            "closedAt": null,
+            "createdAt": "2026-12-23T09:40:15.513Z",
+            "createdBy": "system",
+            "updatedAt": "2026-12-23T09:40:15.513Z",
+            "updatedBy": "system",
+            "occurrences": {
+              "count": 1,
+              "firstSeenAt": "2026-12-23T09:38:14.474Z",
+              "lastSeenAt": "2026-12-23T09:38:14.474Z"
+            },
+            "pullRequest": null,
+            "lifecycle": null
+          },
+          {
+            "id": "01a2a245-d603-71f5-a0d6-b197f061fd3d",
+            "key": "DESK-7",
+            "number": 7,
+            "title": "flow.orders-add-note: ORDERS-ADD-NOTE_VALIDATION_INVALID-INPUT",
+            "status": {
+              "key": "backlog",
+              "name": "Backlog",
+              "category": "open",
+              "color": "#64748b"
+            },
+            "severity": null,
+            "priority": null,
+            "assignee": null,
+            "assignees": [],
+            "author": {
+              "kind": "system",
+              "userId": null,
+              "handle": null,
+              "githubLogin": null
+            },
+            "summary": "Created by ingest from a span error in shop-backend on dev.",
+            "environments": ["dev"],
+            "evidence": {
+              "excerpt": "",
+              "traceIds": ["b8c186eb68b144aa3c17f25ea8019402"],
+              "errorCode": "ORDERS-ADD-NOTE_VALIDATION_INVALID-INPUT",
+              "exceptionType": "ORDERS-ADD-NOTE_VALIDATION_INVALID-INPUT"
+            },
+            "suspectedRootCause": null,
+            "component": null,
+            "reproduction": null,
+            "suggestedFix": null,
+            "expectedResult": null,
+            "acceptanceCriteria": null,
+            "type": null,
+            "confidence": null,
+            "triageModel": null,
+            "fingerprintId": "01a2a245-d5fb-762b-9223-b73ccff3e1b5",
+            "fingerprintRef": "ed-7178ab97def8752e",
+            "canonicalTicketId": null,
+            "canonicalKey": null,
+            "labels": [],
+            "project": {
+              "key": "DESK",
+              "name": "Default"
+            },
+            "regressedAt": null,
+            "githubIssueNumber": null,
+            "githubIssueUrl": null,
+            "source": "error",
+            "githubRepo": null,
+            "githubLabels": [],
+            "releaseTracking": "auto",
+            "releaseTracked": {
+              "tracked": true,
+              "by": "default",
+              "rulePosition": null,
+              "ruleSummary": null
+            },
+            "releaseTrackingBy": null,
+            "closedAt": null,
+            "createdAt": "2026-12-23T09:40:15.49Z",
+            "createdBy": "system",
+            "updatedAt": "2026-12-23T09:40:15.49Z",
+            "updatedBy": "system",
+            "occurrences": {
+              "count": 1,
+              "firstSeenAt": "2026-12-23T09:09:14.484Z",
+              "lastSeenAt": "2026-12-23T09:09:14.484Z"
+            },
+            "pullRequest": null,
+            "lifecycle": null
+          },
+          {
+            "id": "01a2a245-d5eb-758d-95fa-36db0a34ec81",
+            "key": "DESK-6",
+            "number": 6,
+            "title": "flow.realtime-get: REALTIME-GET_ERROR_NOT-FOUND",
+            "status": {
+              "key": "backlog",
+              "name": "Backlog",
+              "category": "open",
+              "color": "#64748b"
+            },
+            "severity": null,
+            "priority": null,
+            "assignee": null,
+            "assignees": [],
+            "author": {
+              "kind": "system",
+              "userId": null,
+              "handle": null,
+              "githubLogin": null
+            },
+            "summary": "Created by ingest from a span error in shop-backend on dev.",
+            "environments": ["dev"],
+            "evidence": {
+              "excerpt": "",
+              "traceIds": ["a7b075da57a033992b06e14d97f08391"],
+              "errorCode": "REALTIME-GET_ERROR_NOT-FOUND",
+              "exceptionType": "REALTIME-GET_ERROR_NOT-FOUND"
+            },
+            "suspectedRootCause": null,
+            "component": null,
+            "reproduction": null,
+            "suggestedFix": null,
+            "expectedResult": null,
+            "acceptanceCriteria": null,
+            "type": null,
+            "confidence": null,
+            "triageModel": null,
+            "fingerprintId": "01a2a245-d5e3-773d-80bc-ef73ae45c948",
+            "fingerprintRef": "ed-0c754b217ea1d689",
+            "canonicalTicketId": null,
+            "canonicalKey": null,
+            "labels": [],
+            "project": {
+              "key": "DESK",
+              "name": "Default"
+            },
+            "regressedAt": null,
+            "githubIssueNumber": null,
+            "githubIssueUrl": null,
+            "source": "error",
+            "githubRepo": null,
+            "githubLabels": [],
+            "releaseTracking": "auto",
+            "releaseTracked": {
+              "tracked": true,
+              "by": "default",
+              "rulePosition": null,
+              "ruleSummary": null
+            },
+            "releaseTrackingBy": null,
+            "closedAt": null,
+            "createdAt": "2026-12-23T09:40:15.466Z",
+            "createdBy": "system",
+            "updatedAt": "2026-12-23T09:40:15.466Z",
+            "updatedBy": "system",
+            "occurrences": {
+              "count": 1,
+              "firstSeenAt": "2026-12-23T09:08:24.474Z",
+              "lastSeenAt": "2026-12-23T09:08:24.474Z"
+            },
+            "pullRequest": null,
+            "lifecycle": null
+          },
+          {
+            "id": "01a2a245-d5c8-75dc-a1bd-e773614d9f49",
+            "key": "DESK-5",
+            "number": 5,
+            "title": "shop-worker: job tick failed | Error: connect ECONNREFUSED <origin>",
+            "status": {
+              "key": "backlog",
+              "name": "Backlog",
+              "category": "open",
+              "color": "#64748b"
+            },
+            "severity": null,
+            "priority": null,
+            "assignee": null,
+            "assignees": [],
+            "author": {
+              "kind": "system",
+              "userId": null,
+              "handle": null,
+              "githubLogin": null
+            },
+            "summary": "Created by ingest from a log error in shop-worker on dev.",
+            "environments": ["dev"],
+            "evidence": {
+              "excerpt": "job tick failed | Error: connect ECONNREFUSED 10.0.0.12:5432",
+              "traceIds": [],
+              "errorCode": null,
+              "exceptionType": null
+            },
+            "suspectedRootCause": null,
+            "component": null,
+            "reproduction": null,
+            "suggestedFix": null,
+            "expectedResult": null,
+            "acceptanceCriteria": null,
+            "type": null,
+            "confidence": null,
+            "triageModel": null,
+            "fingerprintId": "01a2a245-d5c2-72d5-9b97-b5aa2d9dae9b",
+            "fingerprintRef": "ed-66bf8e1e213221e5",
+            "canonicalTicketId": null,
+            "canonicalKey": null,
+            "labels": [],
+            "project": {
+              "key": "DESK",
+              "name": "Default"
+            },
+            "regressedAt": null,
+            "githubIssueNumber": null,
+            "githubIssueUrl": null,
+            "source": "error",
+            "githubRepo": null,
+            "githubLabels": [],
+            "releaseTracking": "auto",
+            "releaseTracked": {
+              "tracked": true,
+              "by": "default",
+              "rulePosition": null,
+              "ruleSummary": null
+            },
+            "releaseTrackingBy": null,
+            "closedAt": null,
+            "createdAt": "2026-12-23T09:40:15.431Z",
+            "createdBy": "system",
+            "updatedAt": "2026-12-23T09:40:15.431Z",
+            "updatedBy": "system",
+            "occurrences": {
+              "count": 1,
+              "firstSeenAt": "2026-12-23T09:38:14.474Z",
+              "lastSeenAt": "2026-12-23T09:38:14.474Z"
+            },
+            "pullRequest": null,
+            "lifecycle": null
+          },
+          {
+            "id": "01a2a245-d5bb-71be-be2c-382d03a11331",
+            "key": "DESK-4",
+            "number": 4,
+            "title": "request-hub: other product failure",
+            "status": {
+              "key": "backlog",
+              "name": "Backlog",
+              "category": "open",
+              "color": "#64748b"
+            },
+            "severity": null,
+            "priority": null,
+            "assignee": null,
+            "assignees": [],
+            "author": {
+              "kind": "system",
+              "userId": null,
+              "handle": null,
+              "githubLogin": null
+            },
+            "summary": "Created by ingest from a log error in request-hub on dev.",
+            "environments": ["dev"],
+            "evidence": {
+              "excerpt": "other product failure",
+              "traceIds": [],
+              "errorCode": null,
+              "exceptionType": null
+            },
+            "suspectedRootCause": null,
+            "component": null,
+            "reproduction": null,
+            "suggestedFix": null,
+            "expectedResult": null,
+            "acceptanceCriteria": null,
+            "type": null,
+            "confidence": null,
+            "triageModel": null,
+            "fingerprintId": "01a2a245-d5b5-7243-84fa-08b3270b877d",
+            "fingerprintRef": "ed-6ebdc998852f7146",
+            "canonicalTicketId": null,
+            "canonicalKey": null,
+            "labels": [],
+            "project": {
+              "key": "DESK",
+              "name": "Default"
+            },
+            "regressedAt": null,
+            "githubIssueNumber": null,
+            "githubIssueUrl": null,
+            "source": "error",
+            "githubRepo": null,
+            "githubLabels": [],
+            "releaseTracking": "auto",
+            "releaseTracked": {
+              "tracked": true,
+              "by": "default",
+              "rulePosition": null,
+              "ruleSummary": null
+            },
+            "releaseTrackingBy": null,
+            "closedAt": null,
+            "createdAt": "2026-12-23T09:40:15.418Z",
+            "createdBy": "system",
+            "updatedAt": "2026-12-23T09:40:15.418Z",
+            "updatedBy": "system",
+            "occurrences": {
+              "count": 1,
+              "firstSeenAt": "2026-12-23T09:12:14.474Z",
+              "lastSeenAt": "2026-12-23T09:12:14.474Z"
+            },
+            "pullRequest": null,
+            "lifecycle": null
+          },
+          {
+            "id": "01a2a245-d5a2-77ea-a811-ed1284e83c40",
+            "key": "DESK-3",
+            "number": 3,
+            "title": "realtime.realtime-kv.channel: realtime_failed",
+            "status": {
+              "key": "backlog",
+              "name": "Backlog",
+              "category": "open",
+              "color": "#64748b"
+            },
+            "severity": null,
+            "priority": null,
+            "assignee": null,
+            "assignees": [],
+            "author": {
+              "kind": "system",
+              "userId": null,
+              "handle": null,
+              "githubLogin": null
+            },
+            "summary": "Created by ingest from a log error in shop-frontend on dev.",
+            "environments": ["dev"],
+            "evidence": {
+              "excerpt": "realtime channel closed\n  at close (apps/frontend/app/resources/realtime/channel.ts:40)",
+              "traceIds": [],
+              "errorCode": "realtime_failed",
+              "exceptionType": "Error"
+            },
+            "suspectedRootCause": null,
+            "component": null,
+            "reproduction": null,
+            "suggestedFix": null,
+            "expectedResult": null,
+            "acceptanceCriteria": null,
+            "type": null,
+            "confidence": null,
+            "triageModel": null,
+            "fingerprintId": "01a2a245-d599-7352-a244-c3c27eca414c",
+            "fingerprintRef": "ed-d9b48c7e63c7887f",
+            "canonicalTicketId": null,
+            "canonicalKey": null,
+            "labels": [],
+            "project": {
+              "key": "DESK",
+              "name": "Default"
+            },
+            "regressedAt": null,
+            "githubIssueNumber": null,
+            "githubIssueUrl": null,
+            "source": "error",
+            "githubRepo": null,
+            "githubLabels": [],
+            "releaseTracking": "auto",
+            "releaseTracked": {
+              "tracked": true,
+              "by": "default",
+              "rulePosition": null,
+              "ruleSummary": null
+            },
+            "releaseTrackingBy": null,
+            "closedAt": null,
+            "createdAt": "2026-12-23T09:40:15.393Z",
+            "createdBy": "system",
+            "updatedAt": "2026-12-23T09:40:15.393Z",
+            "updatedBy": "system",
+            "occurrences": {
+              "count": 2,
+              "firstSeenAt": "2026-12-23T09:10:14.974Z",
+              "lastSeenAt": "2026-12-23T09:10:14.974Z"
+            },
+            "pullRequest": null,
+            "lifecycle": null
+          },
+          {
+            "id": "01a2a245-d58d-73d7-83d5-8c887492fa39",
+            "key": "DESK-2",
+            "number": 2,
+            "title": "shop.orders.list: Error",
+            "status": {
+              "key": "backlog",
+              "name": "Backlog",
+              "category": "open",
+              "color": "#64748b"
+            },
+            "severity": null,
+            "priority": null,
+            "assignee": null,
+            "assignees": [],
+            "author": {
+              "kind": "system",
+              "userId": null,
+              "handle": null,
+              "githubLogin": null
+            },
+            "summary": "Created by ingest from a log error in shop-frontend on dev.",
+            "environments": ["dev"],
+            "evidence": {
+              "excerpt": "servicecall shop.orders.list failed: build for <email> | cause: invalid_type at patient.lastName; invalid_format at patient.birthDate\n  at buildErr (apps/frontend/app/resources/shop-api/_internal/service-call.ts:78)",
+              "traceIds": [],
+              "errorCode": null,
+              "exceptionType": "Error"
+            },
+            "suspectedRootCause": null,
+            "component": null,
+            "reproduction": null,
+            "suggestedFix": null,
+            "expectedResult": null,
+            "acceptanceCriteria": null,
+            "type": null,
+            "confidence": null,
+            "triageModel": null,
+            "fingerprintId": "01a2a245-d584-71cc-86ba-2da3f20d0070",
+            "fingerprintRef": "ed-408aebbe5e7b55c9",
+            "canonicalTicketId": null,
+            "canonicalKey": null,
+            "labels": [],
+            "project": {
+              "key": "DESK",
+              "name": "Default"
+            },
+            "regressedAt": null,
+            "githubIssueNumber": null,
+            "githubIssueUrl": null,
+            "source": "error",
+            "githubRepo": null,
+            "githubLabels": [],
+            "releaseTracking": "auto",
+            "releaseTracked": {
+              "tracked": true,
+              "by": "default",
+              "rulePosition": null,
+              "ruleSummary": null
+            },
+            "releaseTrackingBy": null,
+            "closedAt": null,
+            "createdAt": "2026-12-23T09:40:15.372Z",
+            "createdBy": "system",
+            "updatedAt": "2026-12-23T09:40:15.372Z",
+            "updatedBy": "system",
+            "occurrences": {
+              "count": 1,
+              "firstSeenAt": "2026-12-23T09:09:14.474Z",
+              "lastSeenAt": "2026-12-23T09:09:14.474Z"
+            },
+            "pullRequest": null,
+            "lifecycle": null
+          },
+          {
+            "id": "01a2a245-d576-75a2-b1a5-68a92ed0b07a",
+            "key": "DESK-1",
+            "number": 1,
+            "title": "shop.eu.stock.get: CATALOG_UPSTREAM-ERROR",
+            "status": {
+              "key": "backlog",
+              "name": "Backlog",
+              "category": "open",
+              "color": "#64748b"
+            },
+            "severity": null,
+            "priority": null,
+            "assignee": null,
+            "assignees": [],
+            "author": {
+              "kind": "system",
+              "userId": null,
+              "handle": null,
+              "githubLogin": null
+            },
+            "summary": "Created by ingest from a log error in shop-backend on dev.",
+            "environments": ["dev"],
+            "evidence": {
+              "excerpt": "flow failed: CatalogError status 502",
+              "traceIds": ["4bf92f3577b34da6a3ce929d0e0e4736"],
+              "errorCode": "CATALOG_UPSTREAM-ERROR",
+              "exceptionType": "CatalogError"
+            },
+            "suspectedRootCause": null,
+            "component": null,
+            "reproduction": null,
+            "suggestedFix": null,
+            "expectedResult": null,
+            "acceptanceCriteria": null,
+            "type": null,
+            "confidence": null,
+            "triageModel": null,
+            "fingerprintId": "01a2a245-d56b-7299-8f95-6ba58cea35bf",
+            "fingerprintRef": "ed-2d31706878d3dc7f",
+            "canonicalTicketId": null,
+            "canonicalKey": null,
+            "labels": [],
+            "project": {
+              "key": "DESK",
+              "name": "Default"
+            },
+            "regressedAt": null,
+            "githubIssueNumber": null,
+            "githubIssueUrl": null,
+            "source": "error",
+            "githubRepo": null,
+            "githubLabels": [],
+            "releaseTracking": "auto",
+            "releaseTracked": {
+              "tracked": true,
+              "by": "default",
+              "rulePosition": null,
+              "ruleSummary": null
+            },
+            "releaseTrackingBy": null,
+            "closedAt": null,
+            "createdAt": "2026-12-23T09:40:15.349Z",
+            "createdBy": "system",
+            "updatedAt": "2026-12-23T09:40:15.349Z",
+            "updatedBy": "system",
+            "occurrences": {
+              "count": 1,
+              "firstSeenAt": "2026-12-23T09:08:14.597Z",
+              "lastSeenAt": "2026-12-23T09:08:14.597Z"
+            },
+            "pullRequest": null,
+            "lifecycle": null
+          }
+        ],
+        "total": 17,
+        "limit": 200,
+        "offset": 0
+      }
+    },
+    "/api/tickets/DESK-11": {
+      "status": 200,
+      "body": {
+        "ticket": {
+          "id": "01a2a24a-00d8-73eb-a902-1fda379d47bc",
+          "key": "DESK-11",
+          "number": 11,
+          "title": "invoice-export: PDF render fails for long line items",
+          "status": {
+            "key": "ready",
+            "name": "Ready",
+            "category": "open",
+            "color": "#0ea5e9"
+          },
+          "severity": "S2",
+          "priority": "P2",
+          "assignee": null,
+          "assignees": [],
+          "author": {
+            "kind": "system",
+            "userId": null,
+            "handle": null,
+            "githubLogin": null
+          },
+          "summary": "Invoice export returns 500 when a line item description exceeds the template width.",
+          "environments": ["production", "staging"],
+          "evidence": null,
+          "suspectedRootCause": null,
+          "component": null,
+          "reproduction": null,
+          "suggestedFix": null,
+          "expectedResult": null,
+          "acceptanceCriteria": null,
+          "type": null,
+          "confidence": null,
+          "triageModel": null,
+          "fingerprintId": null,
+          "fingerprintRef": null,
+          "canonicalTicketId": null,
+          "canonicalKey": null,
+          "labels": ["demo"],
+          "project": {
+            "key": "DESK",
+            "name": "Default"
+          },
+          "regressedAt": null,
+          "githubIssueNumber": null,
+          "githubIssueUrl": null,
+          "source": "desk",
+          "githubRepo": null,
+          "githubLabels": [],
+          "releaseTracking": "auto",
+          "releaseTracked": {
+            "tracked": true,
+            "by": "default",
+            "rulePosition": null,
+            "ruleSummary": null
+          },
+          "releaseTrackingBy": null,
+          "closedAt": null,
+          "createdAt": "2026-12-23T09:44:48.598Z",
+          "createdBy": "system",
+          "updatedAt": "2026-12-23T09:44:48.637Z",
+          "updatedBy": "github",
+          "occurrences": null,
+          "links": [],
+          "comments": [
+            {
+              "id": "01a2a24a-00f1-74fa-8e82-9d5bc8686dea",
+              "body": "Reproduced on staging with a 400-character description.",
+              "kind": "comment",
+              "author": {
+                "kind": "system",
+                "userId": null,
+                "handle": null
+              },
+              "createdAt": "2026-12-23T09:44:48.625Z",
+              "editedAt": null
+            }
+          ],
+          "history": [
+            {
+              "id": "01a2a24a-00da-705f-b3a2-2242adb5aade",
+              "field": "created",
+              "from": null,
+              "to": {
+                "title": "invoice-export: PDF render fails for long line items",
+                "status": "backlog"
+              },
+              "via": "job",
+              "forced": false,
+              "actor": {
+                "kind": "system",
+                "userId": null,
+                "handle": null
+              },
+              "createdAt": "2026-12-23T09:44:48.598Z"
+            },
+            {
+              "id": "01a2a24a-00ea-729f-b45f-6b7b803b4f37",
+              "field": "status",
+              "from": "backlog",
+              "to": "ready",
+              "via": "job",
+              "forced": false,
+              "actor": {
+                "kind": "system",
+                "userId": null,
+                "handle": null
+              },
+              "createdAt": "2026-12-23T09:44:48.617Z"
+            },
+            {
+              "id": "01a2a24a-00f3-71fc-b11e-c25d9f90bce7",
+              "field": "comment",
+              "from": null,
+              "to": {
+                "kind": "comment",
+                "commentId": "01a2a24a-00f1-74fa-8e82-9d5bc8686dea"
+              },
+              "via": "job",
+              "forced": false,
+              "actor": {
+                "kind": "system",
+                "userId": null,
+                "handle": null
+              },
+              "createdAt": "2026-12-23T09:44:48.625Z"
+            },
+            {
+              "id": "01a2a24a-00ff-74e9-b9b3-30010316f329",
+              "field": "link",
+              "from": null,
+              "to": {
+                "kind": "pr"
+              },
+              "via": "github",
+              "forced": false,
+              "actor": {
+                "kind": "github",
+                "userId": null,
+                "handle": null
+              },
+              "createdAt": "2026-12-23T09:44:48.637Z"
+            }
+          ],
+          "relations": {
+            "parent": null,
+            "subTickets": [],
+            "openSubTicketCount": 0,
+            "blockedBy": [],
+            "blocks": []
+          }
+        },
+        "analysisGap": "the AI agent reads error tickets only."
+      }
+    },
+    "/api/tickets/DESK-11/attachments": {
+      "status": 200,
+      "body": {
+        "attachments": [],
+        "limits": {
+          "maxBytes": 10485760,
+          "perTicket": 20
+        },
+        "confirmationRequired": false
+      }
+    },
+    "/api/tickets/DESK-11/history?limit=500&offset=0": {
+      "status": 200,
+      "body": {
+        "history": [
+          {
+            "id": "01a2a24a-00da-705f-b3a2-2242adb5aade",
+            "field": "created",
+            "from": null,
+            "to": {
+              "title": "invoice-export: PDF render fails for long line items",
+              "status": "backlog"
+            },
+            "via": "job",
+            "forced": false,
+            "actor": {
+              "kind": "system",
+              "userId": null,
+              "handle": null
+            },
+            "createdAt": "2026-12-23T09:44:48.598Z"
+          },
+          {
+            "id": "01a2a24a-00ea-729f-b45f-6b7b803b4f37",
+            "field": "status",
+            "from": "backlog",
+            "to": "ready",
+            "via": "job",
+            "forced": false,
+            "actor": {
+              "kind": "system",
+              "userId": null,
+              "handle": null
+            },
+            "createdAt": "2026-12-23T09:44:48.617Z"
+          },
+          {
+            "id": "01a2a24a-00f3-71fc-b11e-c25d9f90bce7",
+            "field": "comment",
+            "from": null,
+            "to": {
+              "kind": "comment",
+              "commentId": "01a2a24a-00f1-74fa-8e82-9d5bc8686dea"
+            },
+            "via": "job",
+            "forced": false,
+            "actor": {
+              "kind": "system",
+              "userId": null,
+              "handle": null
+            },
+            "createdAt": "2026-12-23T09:44:48.625Z"
+          },
+          {
+            "id": "01a2a24a-00ff-74e9-b9b3-30010316f329",
+            "field": "link",
+            "from": null,
+            "to": {
+              "kind": "pr"
+            },
+            "via": "github",
+            "forced": false,
+            "actor": {
+              "kind": "github",
+              "userId": null,
+              "handle": null
+            },
+            "createdAt": "2026-12-23T09:44:48.637Z"
+          }
+        ]
+      }
+    },
+    "/api/tickets/DESK-11/lifecycle": {
+      "status": 200,
+      "body": {
+        "lifecycle": {
+          "configured": true,
+          "fixesHidden": true,
+          "fixMergedAt": null,
+          "fixes": [],
+          "environments": [
+            {
+              "key": "dev",
+              "name": "Dev",
+              "position": 0,
+              "isClosing": false,
+              "enabled": false,
+              "runningVersion": null,
+              "fixed": null,
+              "lapsed": null,
+              "coverage": {
+                "covered": 0,
+                "total": 0
+              },
+              "lastSeenAt": null
+            },
+            {
+              "key": "staging",
+              "name": "Staging",
+              "position": 1,
+              "isClosing": false,
+              "enabled": false,
+              "runningVersion": null,
+              "fixed": null,
+              "lapsed": null,
+              "coverage": {
+                "covered": 0,
+                "total": 0
+              },
+              "lastSeenAt": null
+            },
+            {
+              "key": "production",
+              "name": "Production",
+              "position": 2,
+              "isClosing": true,
+              "enabled": false,
+              "runningVersion": null,
+              "fixed": null,
+              "lapsed": null,
+              "coverage": {
+                "covered": 0,
+                "total": 0
+              },
+              "lastSeenAt": null
+            }
+          ]
+        }
+      }
+    },
+    "/api/tickets/DESK-12": {
+      "status": 200,
+      "body": {
+        "ticket": {
+          "id": "01a2a24a-010c-77d1-9133-520874083679",
+          "key": "DESK-12",
+          "number": 12,
+          "title": "auth-refresh-session: undefined session after token expiry",
+          "status": {
+            "key": "backlog",
+            "name": "Backlog",
+            "category": "open",
+            "color": "#64748b"
+          },
+          "severity": "S1",
+          "priority": "P1",
+          "assignee": null,
+          "assignees": [],
+          "author": {
+            "kind": "system",
+            "userId": null,
+            "handle": null,
+            "githubLogin": null
+          },
+          "summary": "Users whose refresh token expired overnight get a blank screen instead of the login page.",
+          "environments": ["development", "production", "staging"],
+          "evidence": {
+            "excerpt": "2026-11-12T21:04:11.392Z ERROR auth-refresh-session failed\n  code=AUTH_REFRESH_EXPIRED tenant=<redacted> session=<redacted>\n  TypeError: Cannot read properties of undefined (reading \"expiresAt\")\n    at refreshSession (src/auth/refresh-session.ts:88:31)\n    at runOperation (src/runtime/run-operation.ts:142:12)",
+            "traceIds": ["4bf92f3577b34da6a3ce929d0e0e4736", "00f067aa0ba902b7a3ce929d0e0e4736"],
+            "errorCode": "AUTH_REFRESH_EXPIRED",
+            "exceptionType": "TypeError"
+          },
+          "suspectedRootCause": "Probably the session of a user whose refresh token expired was already removed by the nightly cleanup, and the refresh step does not handle a missing session.",
+          "component": null,
+          "reproduction": "1. Sign in.\n2. Expire the refresh token and run the session cleanup.\n3. Reload the app.",
+          "suggestedFix": null,
+          "expectedResult": "A user whose refresh token expired is sent to the login page instead of seeing a blank screen.",
+          "acceptanceCriteria": null,
+          "type": null,
+          "confidence": "medium",
+          "triageModel": "claude-opus-5-5",
+          "fingerprintId": null,
+          "fingerprintRef": null,
+          "canonicalTicketId": null,
+          "canonicalKey": null,
+          "labels": ["auth", "demo"],
+          "project": {
+            "key": "DESK",
+            "name": "Default"
+          },
+          "regressedAt": null,
+          "githubIssueNumber": null,
+          "githubIssueUrl": null,
+          "source": "desk",
+          "githubRepo": null,
+          "githubLabels": [],
+          "releaseTracking": "auto",
+          "releaseTracked": {
+            "tracked": true,
+            "by": "default",
+            "rulePosition": null,
+            "ruleSummary": null
+          },
+          "releaseTrackingBy": null,
+          "closedAt": null,
+          "createdAt": "2026-12-23T09:44:48.651Z",
+          "createdBy": "system",
+          "updatedAt": "2026-12-23T09:44:48.673Z",
+          "updatedBy": "system",
+          "occurrences": null,
+          "links": [],
+          "comments": [
+            {
+              "id": "01a2a24a-011b-7592-b53f-dab94c681a8e",
+              "body": "Seen three times since the last deploy.",
+              "kind": "comment",
+              "author": {
+                "kind": "system",
+                "userId": null,
+                "handle": null
+              },
+              "createdAt": "2026-12-23T09:44:48.667Z",
+              "editedAt": null
+            },
+            {
+              "id": "01a2a24a-0121-7232-8472-0d78219b23dd",
+              "body": "Cleanup job runs at 02:00, matches the first-seen times.",
+              "kind": "comment",
+              "author": {
+                "kind": "system",
+                "userId": null,
+                "handle": null
+              },
+              "createdAt": "2026-12-23T09:44:48.673Z",
+              "editedAt": null
+            }
+          ],
+          "history": [
+            {
+              "id": "01a2a24a-0110-730c-8bd3-203d3fbab1a4",
+              "field": "created",
+              "from": null,
+              "to": {
+                "title": "auth-refresh-session: undefined session after token expiry",
+                "status": "backlog"
+              },
+              "via": "job",
+              "forced": false,
+              "actor": {
+                "kind": "system",
+                "userId": null,
+                "handle": null
+              },
+              "createdAt": "2026-12-23T09:44:48.651Z"
+            },
+            {
+              "id": "01a2a24a-011d-72b0-8d3e-41c353523199",
+              "field": "comment",
+              "from": null,
+              "to": {
+                "kind": "comment",
+                "commentId": "01a2a24a-011b-7592-b53f-dab94c681a8e"
+              },
+              "via": "job",
+              "forced": false,
+              "actor": {
+                "kind": "system",
+                "userId": null,
+                "handle": null
+              },
+              "createdAt": "2026-12-23T09:44:48.667Z"
+            },
+            {
+              "id": "01a2a24a-0123-71ba-88dd-4f5504d6b4da",
+              "field": "comment",
+              "from": null,
+              "to": {
+                "kind": "comment",
+                "commentId": "01a2a24a-0121-7232-8472-0d78219b23dd"
+              },
+              "via": "job",
+              "forced": false,
+              "actor": {
+                "kind": "system",
+                "userId": null,
+                "handle": null
+              },
+              "createdAt": "2026-12-23T09:44:48.673Z"
+            }
+          ],
+          "relations": {
+            "parent": null,
+            "subTickets": [],
+            "openSubTicketCount": 0,
+            "blockedBy": [],
+            "blocks": []
+          }
+        }
+      }
+    },
+    "/api/tickets/DESK-12/attachments": {
+      "status": 200,
+      "body": {
+        "attachments": [],
+        "limits": {
+          "maxBytes": 10485760,
+          "perTicket": 20
+        },
+        "confirmationRequired": false
+      }
+    },
+    "/api/tickets/DESK-12/history?limit=500&offset=0": {
+      "status": 200,
+      "body": {
+        "history": [
+          {
+            "id": "01a2a24a-0110-730c-8bd3-203d3fbab1a4",
+            "field": "created",
+            "from": null,
+            "to": {
+              "title": "auth-refresh-session: undefined session after token expiry",
+              "status": "backlog"
+            },
+            "via": "job",
+            "forced": false,
+            "actor": {
+              "kind": "system",
+              "userId": null,
+              "handle": null
+            },
+            "createdAt": "2026-12-23T09:44:48.651Z"
+          },
+          {
+            "id": "01a2a24a-011d-72b0-8d3e-41c353523199",
+            "field": "comment",
+            "from": null,
+            "to": {
+              "kind": "comment",
+              "commentId": "01a2a24a-011b-7592-b53f-dab94c681a8e"
+            },
+            "via": "job",
+            "forced": false,
+            "actor": {
+              "kind": "system",
+              "userId": null,
+              "handle": null
+            },
+            "createdAt": "2026-12-23T09:44:48.667Z"
+          },
+          {
+            "id": "01a2a24a-0123-71ba-88dd-4f5504d6b4da",
+            "field": "comment",
+            "from": null,
+            "to": {
+              "kind": "comment",
+              "commentId": "01a2a24a-0121-7232-8472-0d78219b23dd"
+            },
+            "via": "job",
+            "forced": false,
+            "actor": {
+              "kind": "system",
+              "userId": null,
+              "handle": null
+            },
+            "createdAt": "2026-12-23T09:44:48.673Z"
+          }
+        ]
+      }
+    },
+    "/api/tickets/DESK-12/lifecycle": {
+      "status": 200,
+      "body": {
+        "lifecycle": {
+          "configured": true,
+          "fixesHidden": true,
+          "fixMergedAt": null,
+          "fixes": [],
+          "environments": [
+            {
+              "key": "dev",
+              "name": "Dev",
+              "position": 0,
+              "isClosing": false,
+              "enabled": false,
+              "runningVersion": null,
+              "fixed": null,
+              "lapsed": null,
+              "coverage": {
+                "covered": 0,
+                "total": 0
+              },
+              "lastSeenAt": null
+            },
+            {
+              "key": "staging",
+              "name": "Staging",
+              "position": 1,
+              "isClosing": false,
+              "enabled": false,
+              "runningVersion": null,
+              "fixed": null,
+              "lapsed": null,
+              "coverage": {
+                "covered": 0,
+                "total": 0
+              },
+              "lastSeenAt": null
+            },
+            {
+              "key": "production",
+              "name": "Production",
+              "position": 2,
+              "isClosing": true,
+              "enabled": false,
+              "runningVersion": null,
+              "fixed": null,
+              "lapsed": null,
+              "coverage": {
+                "covered": 0,
+                "total": 0
+              },
+              "lastSeenAt": null
+            }
+          ]
+        }
+      }
+    },
+    "/api/tokens": {
+      "status": 200,
+      "body": {
+        "tokens": [
+          {
+            "id": "01a2a24a-fb73-738f-84d3-e4b9a68b5424",
+            "userId": "01a2a245-d521-70b9-a570-24bb48221169",
+            "name": "claude-code laptop",
+            "prefix": "dsk_acme",
+            "scopes": ["admin"],
+            "errorSourceId": null,
+            "oauthClient": null,
+            "expiresAt": "2027-03-23T09:45:52.755Z",
+            "lastUsedAt": null,
+            "revokedAt": null,
+            "createdAt": "2026-12-23T09:45:52.755Z",
+            "createdBy": "01a2a245-d521-70b9-a570-24bb48221169"
+          }
+        ]
+      }
+    },
+    "/api/users": {
+      "status": 200,
+      "body": {
+        "users": [
+          {
+            "id": "01a2a245-d521-70b9-a570-24bb48221169",
+            "handle": "alice",
+            "displayName": "Alice Admin",
+            "email": "alice@example.test",
+            "role": "admin",
+            "githubLogin": "alice",
+            "avatarUrl": "https://avatars.example.test/alice.png",
+            "disabled": false,
+            "internalTeam": false,
+            "invitedAt": null,
+            "createdAt": "2026-12-23T09:40:15.262Z"
+          }
+        ]
+      }
+    },
+    "/api/workflow": {
+      "status": 200,
+      "body": {
+        "statuses": [
+          {
+            "id": "01a2a245-d510-747b-86df-e474d6d2028a",
+            "key": "backlog",
+            "name": "Backlog",
+            "position": 0,
+            "category": "open",
+            "color": "#64748b",
+            "isInitial": true,
+            "isTerminal": false,
+            "lifecycleRole": null,
+            "boardVisibility": "column"
+          },
+          {
+            "id": "01a2a245-d510-747b-86df-e90605f110c7",
+            "key": "ready",
+            "name": "Ready",
+            "position": 1,
+            "category": "open",
+            "color": "#0ea5e9",
+            "isInitial": false,
+            "isTerminal": false,
+            "lifecycleRole": null,
+            "boardVisibility": "column"
+          },
+          {
+            "id": "01a2a245-d510-747b-86df-ece358899a13",
+            "key": "in-progress",
+            "name": "In progress",
+            "position": 2,
+            "category": "active",
+            "color": "#6366f1",
+            "isInitial": false,
+            "isTerminal": false,
+            "lifecycleRole": null,
+            "boardVisibility": "column"
+          },
+          {
+            "id": "01a2a245-d510-747b-86df-f1280ca3b00e",
+            "key": "in-review",
+            "name": "In review",
+            "position": 3,
+            "category": "active",
+            "color": "#14b8a6",
+            "isInitial": false,
+            "isTerminal": false,
+            "lifecycleRole": "in_review",
+            "boardVisibility": "column"
+          },
+          {
+            "id": "01a2a245-d510-747b-86df-f781bcce3440",
+            "key": "fix-merged",
+            "name": "Fix merged",
+            "position": 4,
+            "category": "active",
+            "color": "#8b5cf6",
+            "isInitial": false,
+            "isTerminal": false,
+            "lifecycleRole": "fix_merged",
+            "boardVisibility": "column"
+          },
+          {
+            "id": "01a2a245-d510-747b-86df-f873d8a91bab",
+            "key": "ready-on-dev",
+            "name": "Ready on dev",
+            "position": 5,
+            "category": "active",
+            "color": "#a855f7",
+            "isInitial": false,
+            "isTerminal": false,
+            "lifecycleRole": "deployed",
+            "boardVisibility": "column"
+          },
+          {
+            "id": "01a2a245-d510-747b-86df-fd9a9ebb3493",
+            "key": "ready-on-staging",
+            "name": "Ready on staging",
+            "position": 6,
+            "category": "active",
+            "color": "#f59e0b",
+            "isInitial": false,
+            "isTerminal": false,
+            "lifecycleRole": "deployed",
+            "boardVisibility": "column"
+          },
+          {
+            "id": "01a2a245-d510-747b-86e0-0190b4ef9f78",
+            "key": "closed",
+            "name": "Closed",
+            "position": 7,
+            "category": "done",
+            "color": "#16a34a",
+            "isInitial": false,
+            "isTerminal": true,
+            "lifecycleRole": null,
+            "boardVisibility": "column"
+          },
+          {
+            "id": "01a2a257-90d7-7593-a56f-6df02fad2a8a",
+            "key": "released",
+            "name": "Released",
+            "position": 8,
+            "category": "done",
+            "color": "#f97316",
+            "isInitial": false,
+            "isTerminal": false,
+            "lifecycleRole": "released",
+            "boardVisibility": "archive"
+          },
+          {
+            "id": "01a2a257-f054-7563-91a0-09c727a73831",
+            "key": "declined",
+            "name": "Declined",
+            "position": 9,
+            "category": "done",
+            "color": "#f59e0b",
+            "isInitial": false,
+            "isTerminal": false,
+            "lifecycleRole": null,
+            "boardVisibility": "archive"
+          }
+        ],
+        "transitions": [
+          {
+            "id": "01a2a245-d512-758c-b47c-abdce1a07db3",
+            "from": "backlog",
+            "to": "ready",
+            "name": "Ready"
+          },
+          {
+            "id": "01a2a245-d512-758c-b47c-e7b0583d08bd",
+            "from": "backlog",
+            "to": "closed",
+            "name": "Close"
+          },
+          {
+            "id": "01a2a245-d512-758c-b47c-ca1a416fc29d",
+            "from": "ready",
+            "to": "backlog",
+            "name": "Back to backlog"
+          },
+          {
+            "id": "01a2a245-d512-758c-b47c-ac54b0ef19d6",
+            "from": "ready",
+            "to": "in-progress",
+            "name": "Start"
+          },
+          {
+            "id": "01a2a245-d512-758c-b47c-e910aa303358",
+            "from": "ready",
+            "to": "closed",
+            "name": "Close"
+          },
+          {
+            "id": "01a2a245-d512-758c-b47c-cdb88ad27949",
+            "from": "in-progress",
+            "to": "ready",
+            "name": "Back to ready"
+          },
+          {
+            "id": "01a2a245-d512-758c-b47c-b3a0acbdb4b8",
+            "from": "in-progress",
+            "to": "in-review",
+            "name": "In review"
+          },
+          {
+            "id": "01a2a245-d512-758c-b47c-ba72f6e52d59",
+            "from": "in-progress",
+            "to": "fix-merged",
+            "name": "Fix merged"
+          },
+          {
+            "id": "01a2a245-d512-758c-b47c-ef1b19ff2775",
+            "from": "in-progress",
+            "to": "closed",
+            "name": "Close"
+          },
+          {
+            "id": "01a2a245-d512-758c-b47c-d3c7fd13b72e",
+            "from": "in-review",
+            "to": "in-progress",
+            "name": "Back to in progress"
+          },
+          {
+            "id": "01a2a245-d512-758c-b47c-b69fe7e6e4da",
+            "from": "in-review",
+            "to": "fix-merged",
+            "name": "Fix merged"
+          },
+          {
+            "id": "01a2a245-d512-758c-b47c-f35efa17c18a",
+            "from": "in-review",
+            "to": "closed",
+            "name": "Close"
+          },
+          {
+            "id": "01a2a245-d512-758c-b47c-d8e6a81ce7e2",
+            "from": "fix-merged",
+            "to": "in-progress",
+            "name": "Back to in progress"
+          },
+          {
+            "id": "01a2a245-d512-758c-b47c-d64fec2a9c97",
+            "from": "fix-merged",
+            "to": "in-review",
+            "name": "Back to in review"
+          },
+          {
+            "id": "01a2a245-d512-758c-b47c-bfbb3e6495bb",
+            "from": "fix-merged",
+            "to": "ready-on-dev",
+            "name": "Ready on dev"
+          },
+          {
+            "id": "01a2a245-d512-758c-b47c-f556b0104c04",
+            "from": "fix-merged",
+            "to": "closed",
+            "name": "Close"
+          },
+          {
+            "id": "01a2a245-d512-758c-b47c-dfc80391c755",
+            "from": "ready-on-dev",
+            "to": "fix-merged",
+            "name": "Back to fix merged"
+          },
+          {
+            "id": "01a2a245-d512-758c-b47c-c3e53fd8499f",
+            "from": "ready-on-dev",
+            "to": "ready-on-staging",
+            "name": "Ready on staging"
+          },
+          {
+            "id": "01a2a245-d512-758c-b47c-f8232caef223",
+            "from": "ready-on-dev",
+            "to": "closed",
+            "name": "Close"
+          },
+          {
+            "id": "01a2a245-d512-758c-b47c-e068cea4aa03",
+            "from": "ready-on-staging",
+            "to": "ready-on-dev",
+            "name": "Back to ready on dev"
+          },
+          {
+            "id": "01a2a245-d512-758c-b47c-c49e9f065ca2",
+            "from": "ready-on-staging",
+            "to": "closed",
+            "name": "Close"
+          },
+          {
+            "id": "01a2a245-d512-758c-b47c-fe39dac4c94b",
+            "from": "closed",
+            "to": "backlog",
+            "name": "Reopen"
+          }
+        ],
+        "revision": "c20d7ebd23441813eb05614d0dde1cb69c6717d8217682e341c0b3fee80e84c9"
+      }
+    }
+  },
+  "signedOut": {
+    "/api/installation": {
+      "status": 200,
+      "body": {
+        "name": "open-desk",
+        "accent": "#0b7285"
+      }
+    }
+  }
+}

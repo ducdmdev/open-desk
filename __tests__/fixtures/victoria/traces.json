@@ -1,0 +1,579 @@
+[
+  {
+    "traceID": "a7b075da57a033992b06e14d97f08391",
+    "processes": {
+      "p1": {
+        "serviceName": "shop-backend",
+        "tags": [
+          {
+            "key": "deployment.environment",
+            "type": "string",
+            "value": "development"
+          },
+          {
+            "key": "service.version",
+            "type": "string",
+            "value": "development"
+          }
+        ]
+      }
+    },
+    "warnings": null,
+    "spans": [
+      {
+        "traceID": "a7b075da57a033992b06e14d97f08391",
+        "spanID": "542189589832b287",
+        "operationName": "flow.realtime-get",
+        "references": [
+          {
+            "refType": "CHILD_OF",
+            "traceID": "a7b075da57a033992b06e14d97f08391",
+            "spanID": "0000000000000001"
+          }
+        ],
+        "startTime": 1794556810000000,
+        "duration": 29105,
+        "tags": [
+          {
+            "key": "span.kind",
+            "type": "string",
+            "value": "server"
+          },
+          {
+            "key": "otel.scope.name",
+            "type": "string",
+            "value": "shop-backend"
+          },
+          {
+            "key": "kind",
+            "type": "string",
+            "value": "server"
+          },
+          {
+            "key": "name",
+            "type": "string",
+            "value": "flow.realtime-get"
+          },
+          {
+            "key": "error.code",
+            "type": "string",
+            "value": "REALTIME-GET_ERROR_NOT-FOUND"
+          },
+          {
+            "key": "exception.type",
+            "type": "string",
+            "value": "REALTIME-GET_ERROR_NOT-FOUND"
+          },
+          {
+            "key": "error",
+            "type": "string",
+            "value": "true"
+          }
+        ],
+        "logs": [],
+        "processID": "p1",
+        "warnings": null
+      },
+      {
+        "traceID": "a7b075da57a033992b06e14d97f08391",
+        "spanID": "8a31a953effcad41",
+        "operationName": "step.realtime-get-read-kv",
+        "references": [
+          {
+            "refType": "CHILD_OF",
+            "traceID": "a7b075da57a033992b06e14d97f08391",
+            "spanID": "542189589832b287"
+          }
+        ],
+        "startTime": 1794556810024000,
+        "duration": 4526,
+        "tags": [
+          {
+            "key": "span.kind",
+            "type": "string",
+            "value": "internal"
+          },
+          {
+            "key": "otel.scope.name",
+            "type": "string",
+            "value": "shop-backend"
+          },
+          {
+            "key": "kind",
+            "type": "string",
+            "value": "internal"
+          },
+          {
+            "key": "name",
+            "type": "string",
+            "value": "step.realtime-get-read-kv"
+          },
+          {
+            "key": "error.code",
+            "type": "string",
+            "value": "REALTIME-GET_ERROR_NOT-FOUND"
+          },
+          {
+            "key": "exception.type",
+            "type": "string",
+            "value": "REALTIME-GET_ERROR_NOT-FOUND"
+          },
+          {
+            "key": "error",
+            "type": "string",
+            "value": "true"
+          }
+        ],
+        "logs": [],
+        "processID": "p1",
+        "warnings": null
+      },
+      {
+        "traceID": "a7b075da57a033992b06e14d97f08391",
+        "spanID": "c3e2f9a3dc7e7b9d",
+        "operationName": "step.realtime-get-guard-user-key",
+        "references": [
+          {
+            "refType": "CHILD_OF",
+            "traceID": "a7b075da57a033992b06e14d97f08391",
+            "spanID": "542189589832b287"
+          }
+        ],
+        "startTime": 1794556810024000,
+        "duration": 34,
+        "tags": [
+          {
+            "key": "span.kind",
+            "type": "string",
+            "value": "internal"
+          },
+          {
+            "key": "otel.scope.name",
+            "type": "string",
+            "value": "shop-backend"
+          },
+          {
+            "key": "kind",
+            "type": "string",
+            "value": "internal"
+          },
+          {
+            "key": "name",
+            "type": "string",
+            "value": "step.realtime-get-guard-user-key"
+          },
+          {
+            "key": "error",
+            "type": "string",
+            "value": "false"
+          }
+        ],
+        "logs": [],
+        "processID": "p1",
+        "warnings": null
+      }
+    ]
+  },
+  {
+    "traceID": "b8c186eb68b144aa3c17f25ea8019402",
+    "processes": {
+      "p1": {
+        "serviceName": "shop-frontend",
+        "tags": [
+          {
+            "key": "deployment.environment",
+            "type": "string",
+            "value": "development"
+          },
+          {
+            "key": "service.version",
+            "type": "string",
+            "value": "development"
+          }
+        ]
+      },
+      "p2": {
+        "serviceName": "shop-backend",
+        "tags": [
+          {
+            "key": "deployment.environment",
+            "type": "string",
+            "value": "development"
+          },
+          {
+            "key": "service.version",
+            "type": "string",
+            "value": "development"
+          }
+        ]
+      }
+    },
+    "warnings": null,
+    "spans": [
+      {
+        "traceID": "b8c186eb68b144aa3c17f25ea8019402",
+        "spanID": "1111111111111111",
+        "operationName": "action.order.add-note",
+        "references": [],
+        "startTime": 1794556860000000,
+        "duration": 1000,
+        "tags": [
+          {
+            "key": "span.kind",
+            "type": "string",
+            "value": "internal"
+          },
+          {
+            "key": "otel.scope.name",
+            "type": "string",
+            "value": "shop-backend"
+          },
+          {
+            "key": "kind",
+            "type": "string",
+            "value": "internal"
+          },
+          {
+            "key": "name",
+            "type": "string",
+            "value": "action.order.add-note"
+          },
+          {
+            "key": "error.code",
+            "type": "string",
+            "value": "ORDER_ADD-NOTE_FAILED"
+          },
+          {
+            "key": "exception.cause",
+            "type": "string",
+            "value": "{\"name\": \"ZodError\", \"message\": \"[{\\\"code\\\": \\\"invalid_type\\\", \\\"expected\\\": \\\"string\\\", \\\"path\\\": [\\\"patient\\\", \\\"lastName\\\"], \\\"message\\\": \\\"Invalid input\\\", \\\"input\\\": \\\"Erika Mustermann\\\"}, {\\\"code\\\": \\\"invalid_format\\\", \\\"format\\\": \\\"date\\\", \\\"path\\\": [\\\"patient\\\", \\\"birthDate\\\"], \\\"input\\\": \\\"12.04.1980\\\"}]\"}"
+          },
+          {
+            "key": "error",
+            "type": "string",
+            "value": "true"
+          }
+        ],
+        "logs": [],
+        "processID": "p1",
+        "warnings": null
+      },
+      {
+        "traceID": "b8c186eb68b144aa3c17f25ea8019402",
+        "spanID": "2222222222222222",
+        "operationName": "model.order.add-note",
+        "references": [
+          {
+            "refType": "CHILD_OF",
+            "traceID": "b8c186eb68b144aa3c17f25ea8019402",
+            "spanID": "1111111111111111"
+          }
+        ],
+        "startTime": 1794556860002000,
+        "duration": 1000,
+        "tags": [
+          {
+            "key": "span.kind",
+            "type": "string",
+            "value": "internal"
+          },
+          {
+            "key": "otel.scope.name",
+            "type": "string",
+            "value": "shop-backend"
+          },
+          {
+            "key": "kind",
+            "type": "string",
+            "value": "internal"
+          },
+          {
+            "key": "name",
+            "type": "string",
+            "value": "model.order.add-note"
+          },
+          {
+            "key": "error.code",
+            "type": "string",
+            "value": "ORDER_ADD-NOTE_FAILED"
+          },
+          {
+            "key": "exception.type",
+            "type": "string",
+            "value": "Error"
+          },
+          {
+            "key": "exception.message",
+            "type": "string",
+            "value": "order note failed for patient Erika Mustermann (A123456789)"
+          },
+          {
+            "key": "error",
+            "type": "string",
+            "value": "true"
+          }
+        ],
+        "logs": [],
+        "processID": "p1",
+        "warnings": null
+      },
+      {
+        "traceID": "b8c186eb68b144aa3c17f25ea8019402",
+        "spanID": "3333333333333333",
+        "operationName": "flow.orders-add-note",
+        "references": [
+          {
+            "refType": "CHILD_OF",
+            "traceID": "b8c186eb68b144aa3c17f25ea8019402",
+            "spanID": "2222222222222222"
+          }
+        ],
+        "startTime": 1794556860010000,
+        "duration": 1000,
+        "tags": [
+          {
+            "key": "span.kind",
+            "type": "string",
+            "value": "server"
+          },
+          {
+            "key": "otel.scope.name",
+            "type": "string",
+            "value": "shop-backend"
+          },
+          {
+            "key": "kind",
+            "type": "string",
+            "value": "server"
+          },
+          {
+            "key": "name",
+            "type": "string",
+            "value": "flow.orders-add-note"
+          },
+          {
+            "key": "error.code",
+            "type": "string",
+            "value": "ORDERS-ADD-NOTE_VALIDATION_INVALID-INPUT"
+          },
+          {
+            "key": "exception.type",
+            "type": "string",
+            "value": "ORDERS-ADD-NOTE_VALIDATION_INVALID-INPUT"
+          },
+          {
+            "key": "error",
+            "type": "string",
+            "value": "true"
+          }
+        ],
+        "logs": [],
+        "processID": "p2",
+        "warnings": null
+      }
+    ]
+  },
+  {
+    "traceID": "c9d297fc79c255bb4d28036fb9120513",
+    "processes": {
+      "p1": {
+        "serviceName": "shop-backend",
+        "tags": [
+          {
+            "key": "deployment.environment",
+            "type": "string",
+            "value": "e2e"
+          },
+          {
+            "key": "service.version",
+            "type": "string",
+            "value": "e2e"
+          }
+        ]
+      }
+    },
+    "warnings": null,
+    "spans": [
+      {
+        "traceID": "c9d297fc79c255bb4d28036fb9120513",
+        "spanID": "4444444444444444",
+        "operationName": "flow.auth-session-token",
+        "references": [],
+        "startTime": 1794556920000000,
+        "duration": 1000,
+        "tags": [
+          {
+            "key": "span.kind",
+            "type": "string",
+            "value": "server"
+          },
+          {
+            "key": "otel.scope.name",
+            "type": "string",
+            "value": "shop-backend"
+          },
+          {
+            "key": "kind",
+            "type": "string",
+            "value": "server"
+          },
+          {
+            "key": "name",
+            "type": "string",
+            "value": "flow.auth-session-token"
+          },
+          {
+            "key": "error.code",
+            "type": "string",
+            "value": "AUTH-SESSION-TOKEN_ERROR_EXPIRED"
+          },
+          {
+            "key": "error",
+            "type": "string",
+            "value": "true"
+          }
+        ],
+        "logs": [],
+        "processID": "p1",
+        "warnings": null
+      }
+    ]
+  },
+  {
+    "traceID": "d0e3a80d8ad366cc5e391470ca231624",
+    "processes": {
+      "p1": {
+        "serviceName": "shop-backend",
+        "tags": [
+          {
+            "key": "deployment.environment",
+            "type": "string",
+            "value": "development"
+          },
+          {
+            "key": "service.version",
+            "type": "string",
+            "value": "development"
+          }
+        ]
+      }
+    },
+    "warnings": null,
+    "spans": [
+      {
+        "traceID": "d0e3a80d8ad366cc5e391470ca231624",
+        "spanID": "5555555555555555",
+        "operationName": "flow.roles-deactivate",
+        "references": [],
+        "startTime": 1794558600000000,
+        "duration": 1000,
+        "tags": [
+          {
+            "key": "span.kind",
+            "type": "string",
+            "value": "server"
+          },
+          {
+            "key": "otel.scope.name",
+            "type": "string",
+            "value": "shop-backend"
+          },
+          {
+            "key": "kind",
+            "type": "string",
+            "value": "server"
+          },
+          {
+            "key": "name",
+            "type": "string",
+            "value": "flow.roles-deactivate"
+          },
+          {
+            "key": "otel.status_code",
+            "type": "string",
+            "value": "ERROR"
+          },
+          {
+            "key": "otel.status_description",
+            "type": "string",
+            "value": "role still assigned"
+          },
+          {
+            "key": "exception.type",
+            "type": "string",
+            "value": "ROLES-DEACTIVATE_CONFLICT_IN-USE"
+          },
+          {
+            "key": "error",
+            "type": "string",
+            "value": "true"
+          }
+        ],
+        "logs": [],
+        "processID": "p1",
+        "warnings": null
+      }
+    ]
+  },
+  {
+    "traceID": "e1f4b91e9be477dd6f4a2581db342735",
+    "processes": {
+      "p1": {
+        "serviceName": "shop-backend",
+        "tags": [
+          {
+            "key": "deployment.environment",
+            "type": "string",
+            "value": "development"
+          },
+          {
+            "key": "service.version",
+            "type": "string",
+            "value": "development"
+          }
+        ]
+      }
+    },
+    "warnings": null,
+    "spans": [
+      {
+        "traceID": "e1f4b91e9be477dd6f4a2581db342735",
+        "spanID": "6666666666666666",
+        "operationName": "flow.ok-flow",
+        "references": [],
+        "startTime": 1794557100000000,
+        "duration": 1000,
+        "tags": [
+          {
+            "key": "span.kind",
+            "type": "string",
+            "value": "server"
+          },
+          {
+            "key": "otel.scope.name",
+            "type": "string",
+            "value": "shop-backend"
+          },
+          {
+            "key": "kind",
+            "type": "string",
+            "value": "server"
+          },
+          {
+            "key": "name",
+            "type": "string",
+            "value": "flow.ok-flow"
+          },
+          {
+            "key": "error",
+            "type": "string",
+            "value": "false"
+          }
+        ],
+        "logs": [],
+        "processID": "p1",
+        "warnings": null
+      }
+    ]
+  }
+]

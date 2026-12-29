@@ -1,0 +1,13 @@
+id: utility-no-browser-globals
+message: 'Utilities do not touch browser globals.'
+severity: error
+language: TypeScript
+files:
+  - 'src/utilities/**/*.ts'
+rule:
+  any:
+    - pattern: window.$$$
+    - pattern: document.$$$
+    - pattern: navigator.$$$
+    - pattern: localStorage
+    - pattern: sessionStorage

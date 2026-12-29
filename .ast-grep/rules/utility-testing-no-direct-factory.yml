@@ -1,0 +1,8 @@
+id: utility-testing-no-direct-factory
+message: 'Resolve a utility through a scope (`createScope().resolve(...)`), never through `.factory()`.'
+severity: error
+language: TypeScript
+files:
+  - '__tests__/utilities/**/*.ts'
+rule:
+  pattern: $ATOM.factory($$$ARGS)

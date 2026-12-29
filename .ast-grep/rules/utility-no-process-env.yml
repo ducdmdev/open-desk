@@ -1,0 +1,8 @@
+id: utility-no-process-env
+message: 'Utilities do not read `process.env`: the value comes in through configuration.'
+severity: error
+language: TypeScript
+files:
+  - 'src/utilities/**/*.ts'
+rule:
+  pattern: process.env
