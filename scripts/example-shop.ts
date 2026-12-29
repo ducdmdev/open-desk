@@ -243,7 +243,7 @@ async function client(shop: ExampleShop, person: Person, name: string) {
   };
 }
 
-export async function fillExampleShop(shop: ExampleShop): Promise<void> {
+export async function openExampleShop(shop: ExampleShop): Promise<string | null> {
   const project = {
     key: EXAMPLE_PROJECT,
     name: 'Online shop',
@@ -253,8 +253,11 @@ export async function fillExampleShop(shop: ExampleShop): Promise<void> {
   expectStatus(await shop.alice('POST', '/api/projects', project), [201, 409], 'project');
   const token = await source(shop.alice, 'shop-web', 'Shop web', 'http');
   await source(shop.alice, 'shop-api', 'Shop API', 'otlp');
-  if (token === null) return;
-  await report(shop, token);
+  if (token !== null) await report(shop, token);
+  return token;
+}
+
+export async function fillExampleShop(shop: ExampleShop): Promise<void> {
   const list = await shopTickets(shop.alice);
   const broken = keyOf(list, 'TypeError');
   const payment = keyOf(list, 'payment.timeout');

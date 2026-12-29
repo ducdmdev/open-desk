@@ -51,10 +51,11 @@ describe('the demo', () => {
   });
 
   test.concurrent('names its own address in every line it prints', ({ expect }) => {
-    const text = welcome('http://localhost:8080');
+    const text = welcome('http://localhost:8080', 'dsp_of_the_demo');
 
     expect(text).toContain('claude mcp add --transport http desk http://localhost:8080/mcp');
     expect(text).toContain('curl -X POST http://localhost:8080/demo/release');
+    expect(text).toContain("curl http://localhost:8080/api/ingest/errors -H 'Authorization: Bearer dsp_of_the_demo'");
     expect(text).not.toContain('5185');
   });
 

@@ -12,6 +12,7 @@ import {
   FIXED_VERSION,
   fillExampleShop,
   keyOf,
+  openExampleShop,
   shopTickets,
   signIn,
 } from '@scripts/example-shop.ts';
@@ -32,6 +33,7 @@ const VERSIONS_PORT = 3596;
 const START_TRIES = 240;
 const START_STEP_MS = 500;
 const LONGEST_IDLE_SECONDS = 255;
+const OWN_ERROR = JSON.stringify({ message: 'Hello from my own program', operation: 'first.try' });
 
 const DemoEnv = z.object({
   DESK_DATABASE_URL: z.string().nonempty(),
@@ -72,7 +74,7 @@ export function deskEnv(input: {
   };
 }
 
-export function welcome(publicUrl: string): string {
+export function welcome(publicUrl: string, sourceToken: string): string {
   return [
     '',
     'The demo of open-desk runs. Everything in it is made up, and nothing leaves your computer.',
@@ -82,6 +84,9 @@ export function welcome(publicUrl: string): string {
     `  Connect an AI    claude mcp add --transport http desk ${publicUrl}/mcp`,
     `  Ship the fix     curl -X POST ${publicUrl}${RELEASE_PATH}`,
     '                   Production then runs the fix, and within 2 minutes its ticket closes.',
+    `  Send an error    curl ${publicUrl}/api/ingest/errors -H 'Authorization: Bearer ${sourceToken}' \\`,
+    `                     -H 'Content-Type: application/json' -d '${OWN_ERROR}'`,
+    '                   Your own program sends it the same way, and it becomes a ticket.',
     '  Stop             Ctrl+C. Nothing is kept.',
     '',
   ].join('\n');
@@ -194,7 +199,9 @@ async function run(): Promise<void> {
     clock,
   };
   held.shop = shop;
-  console.log(welcome(publicUrl));
+  const token = await openExampleShop(shop);
+  if (token === null) throw new Error('the example shop was there already');
+  console.log(welcome(publicUrl, token));
   await fillExampleShop(shop);
   console.log(`The example project ${EXAMPLE_PROJECT} is complete: staging runs the fix, production does not yet.`);
 }
