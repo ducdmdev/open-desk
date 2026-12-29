@@ -77,7 +77,7 @@ CMD ["bun", "dist/web-main.js"]
 FROM server-build AS demo-build
 RUN bun build scripts/demo.ts --target=bun --outfile /out/demo.js
 
-FROM postgres:18.6-alpine@sha256:9ba53c7d41ea093baf5c1ba635ba5434c4f979880527d49bb7d9237d3193085b AS demo
+FROM postgres:19.0-alpine@sha256:6b82e2d3451fb17269ec8993e3aaad8e02f8d729c8c207a0a3cb83a3e938b6b8 AS demo
 RUN apk add --no-cache 'tini~0.19' libgcc libstdc++
 WORKDIR /app
 COPY --from=runtime /usr/local/bin/bun /usr/local/bin/bun
