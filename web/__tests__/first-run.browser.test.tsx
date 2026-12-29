@@ -600,6 +600,7 @@ describe('the first run of a new desk', () => {
     await link('Board').click();
     await barButton('Leave').click();
     await expect.poll(desk.path).toBe('/board');
+    await expect.poll(() => testId('first-run').query()).toBeNull();
     desk.override(made.request, 409, made.refusal);
 
     release();

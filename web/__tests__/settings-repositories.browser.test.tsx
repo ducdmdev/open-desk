@@ -952,7 +952,13 @@ describe('Settings › Repositories when saving does not go through', () => {
         await expect.element(testId('settings-privacy')).toBeVisible();
       },
     ],
-    ['closed the form', async () => await addForm().getByRole('button', { name: 'Cancel', exact: true }).click()],
+    [
+      'closed the form',
+      async () => {
+        await addForm().getByRole('button', { name: 'Cancel', exact: true }).click();
+        await expect.poll(() => input().query()).toBeNull();
+      },
+    ],
   ])('says in the bar that the repository was not added, once the reader %s', async (_how, leave) => {
     const desk = await open();
     await addButton().click();

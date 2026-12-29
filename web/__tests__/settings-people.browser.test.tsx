@@ -688,6 +688,7 @@ describe('Settings › People, inviting somebody', () => {
     await page.getByRole('link', { name: 'Projects', exact: true }).click();
     await answer('Leave').click();
     await expect.poll(desk.path).toBe('/settings/projects');
+    await expect.poll(() => testId('people-list').query()).toBeNull();
     desk.override('POST /api/users', 409, { error: 'login_taken' });
 
     release();

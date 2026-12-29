@@ -123,7 +123,8 @@ over `src/`, `__tests__/`, `web/__tests__/` and `package.json`). A new ast-grep 
 7. Never skip, weaken or delete a test to make a run pass.
 8. A browser spec looks for a message of the bar with `barSays` (`web/__tests__/settings-desk-parts.ts`), never on the
    whole page: the panel may say the same words a moment later. After a change of address it waits for what it needs on
-   the new page before it calls `.element()`. A spec that needs a finger instead of a mouse is a `*.touch.test.tsx`: it
+   the new page before it calls `.element()`, and before it lets a held answer through: the address changes before the
+   page does. A spec that needs a finger instead of a mouse is a `*.touch.test.tsx`: it
    runs in a browser of its own, because Chromium on Linux does not get its mouse back.
 
 ## How to add a kind of source
@@ -181,6 +182,7 @@ again (`bun run ./scripts/project-schema.ts`).
   release PR raises the number in `package.json`, `npm/package.json` and every image line marked
   `x-release-please-version` (`__tests__/deploy/release.spec.ts`); merging it tags `v<number>`, and the same run of
   `.github/workflows/release.yml` builds the images and publishes npm. Never change the number by hand.
+- `ci.yml` runs on pull requests only. A commit on `main` is checked once, by `release.yml`, which calls it.
 - The file store is MinIO (AGPL): its image comes from its own registry and never goes into one of ours.
 - The images hold bundles only: `deploy/Dockerfile` builds one file per entry point, and `.dockerignore` lets in only
   what a build needs. A new script an installation runs is added to both. Base images are pinned by version and digest.

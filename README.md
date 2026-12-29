@@ -8,7 +8,7 @@ ticket.
 
 Claude Code, Codex and other AI clients do most of the work in it, over MCP. You look, answer and decide in the browser.
 
-[![CI](https://github.com/ducdmdev/open-desk/actions/workflows/ci.yml/badge.svg)](https://github.com/ducdmdev/open-desk/actions/workflows/ci.yml)
+[![Checks on main](https://img.shields.io/github/actions/workflow/status/ducdmdev/open-desk/release.yml?branch=main&label=checks)](https://github.com/ducdmdev/open-desk/actions/workflows/release.yml)
 [![MIT licence](https://img.shields.io/badge/licence-MIT-0b7285)](LICENSE)
 
 [Try it](#try-it-in-one-minute) · [Install](docs/install.md) · [Add your program](docs/adopt.md) ·
