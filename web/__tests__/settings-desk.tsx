@@ -359,6 +359,7 @@ export type SettingsDesk = {
   calls: Call[];
   path: () => string;
   go: (to: string) => Promise<void>;
+  goOnceAt: (path: string, to: string) => Promise<void>;
   writes: () => Call[];
   override: (request: string, status: number, body: unknown) => void;
   hang: (request: string) => void;
@@ -978,6 +979,14 @@ export async function openSettings(path: string, overrides: Partial<SettingsStat
     go: async (to) => {
       await router.navigate(to);
     },
+    goOnceAt: (path, to) =>
+      new Promise((resolve) => {
+        const stop = router.subscribe((next) => {
+          if (next.location.pathname !== path) return;
+          stop();
+          resolve(router.navigate(to));
+        });
+      }),
     writes: () => calls.filter((call) => call.method !== 'GET'),
     override: (request, status, body) => {
       answers.set(request, { status, body });

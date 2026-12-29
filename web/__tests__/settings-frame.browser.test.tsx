@@ -134,6 +134,18 @@ describe('the frame of the settings', () => {
     }
   });
 
+  test('leads on again when it is opened a second time before the page has changed', async () => {
+    const desk = await openSettings('/settings/people');
+    await expect.poll(desk.path).toBe('/settings/people');
+
+    const again = desk.goOnceAt('/settings/projects', '/settings');
+    await desk.go('/settings');
+    await again;
+
+    await expect.poll(desk.path).toBe('/settings/projects');
+    await expect.poll(() => testId('settings-loading').query()).toBeNull();
+  });
+
   test('leads an old address of a section to the project chosen last', async () => {
     window.localStorage.setItem('desk.project', 'KIOSK');
 

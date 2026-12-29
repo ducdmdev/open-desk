@@ -9,7 +9,7 @@ import { Navigate, type RouteObject, useLocation } from 'react-router';
 function SettingsStart() {
   const shell = useShell();
   const last = useSettingsProject();
-  const { hash } = useLocation();
+  const { hash, key } = useLocation();
   const waiting = <SettingsWait testId="settings-loading" />;
   if ((hash === '' || needsProject(hash)) && !shell.ready) return waiting;
   const chosen = last ?? shell.project;
@@ -17,7 +17,7 @@ function SettingsStart() {
   return (
     <>
       {waiting}
-      <Navigate to={settingsStart(hash, chosen, fallback)} replace />
+      <Navigate key={key} to={settingsStart(hash, chosen, fallback)} replace />
     </>
   );
 }
