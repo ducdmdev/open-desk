@@ -12,14 +12,16 @@ on:
 permissions:
   contents: read
 
-concurrency:
-  group: release
-  cancel-in-progress: false
-
 jobs:
+  ci:
+    uses: ./.github/workflows/ci.yml
+
   please:
     if: github.event_name == 'push'
     runs-on: ubuntu-24.04
+    concurrency:
+      group: release-please
+      cancel-in-progress: false
     permissions:
       contents: write
       issues: write
@@ -57,16 +59,11 @@ jobs:
           }
           echo "number=$number" >>"$GITHUB_OUTPUT"
 
-  ci:
-    needs: version
-    if: ${{ !cancelled() && needs.version.result == 'success' }}
-    uses: ./.github/workflows/ci.yml
-
   images:
     needs: [version, ci]
-    if: ${{ !cancelled() && needs.ci.result == 'success' }}
+    if: ${{ !cancelled() && needs.version.result == 'success' && needs.ci.result == 'success' }}
     runs-on: ubuntu-24.04
-    timeout-minutes: 60
+    timeout-minutes: 20
     permissions:
       contents: read
       packages: write
@@ -110,7 +107,7 @@ jobs:
 
   npm:
     needs: [version, images]
-    if: ${{ !cancelled() && needs.images.result == 'success' && vars.NPM_PUBLISH == 'true' }}
+    if: ${{ !cancelled() && needs.images.result == 'success' }}
     runs-on: ubuntu-24.04
     permissions:
       contents: read
@@ -124,5 +121,18 @@ jobs:
         with:
           node-version: 24
           registry-url: https://registry.npmjs.org
-      - run: npm publish --access public
-        working-directory: npm
+      - working-directory: npm
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+          NUMBER: ${{ needs.version.outputs.number }}
+          TRUSTED: ${{ vars.NPM_TRUSTED_PUBLISHING }}
+        run: |
+          if npm view "open-desk@$NUMBER" version >/dev/null 2>&1; then
+            echo "open-desk $NUMBER is on npm already"
+            exit 0
+          fi
+          if [ -z "$NODE_AUTH_TOKEN" ] && [ "$TRUSTED" != true ]; then
+            echo "::warning::open-desk $NUMBER is not on npm: set the secret NPM_TOKEN, or publish from npmjs.com as a trusted publisher and set the variable NPM_TRUSTED_PUBLISHING to true"
+            exit 0
+          fi
+          npm publish --access public --provenance

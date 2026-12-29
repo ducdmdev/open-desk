@@ -181,6 +181,7 @@ again (`bun run ./scripts/project-schema.ts`).
   release PR raises the number in `package.json`, `npm/package.json` and every image line marked
   `x-release-please-version` (`__tests__/deploy/release.spec.ts`); merging it tags `v<number>`, and the same run of
   `.github/workflows/release.yml` builds the images and publishes npm. Never change the number by hand.
+- `ci.yml` runs on pull requests only. A commit on `main` is checked once, by `release.yml`, which calls it.
 - The file store is MinIO (AGPL): its image comes from its own registry and never goes into one of ours.
 - The images hold bundles only: `deploy/Dockerfile` builds one file per entry point, and `.dockerignore` lets in only
   what a build needs. A new script an installation runs is added to both. Base images are pinned by version and digest.

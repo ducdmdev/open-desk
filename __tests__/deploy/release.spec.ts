@@ -3,6 +3,7 @@ import { chmod, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { describe, test } from 'vitest';
+import { parse } from 'yaml';
 import { z } from 'zod';
 
 const Package = z.object({ version: z.string().regex(/^\d+\.\d+\.\d+$/) });
@@ -104,6 +105,64 @@ describe('release-please', () => {
     expect(workflow).not.toMatch(/^\s+tags:\s*\[/mu);
     expect(workflow).toMatch(/^ {2}push:\n {4}branches: \[main\]$/mu);
     expect(workflow).toContain("needs.please.outputs.created == 'true'");
+  });
+});
+
+const Workflow = z.object({
+  on: z.record(z.string(), z.unknown()),
+  jobs: z.record(
+    z.string(),
+    z.object({
+      uses: z.string().nullish(),
+      steps: z.array(z.object({ run: z.string().nullish(), 'working-directory': z.string().nullish() })).nullish(),
+    }),
+  ),
+});
+
+const workflowOf = async (name: string) =>
+  Workflow.parse(parse(await readFile(`.github/workflows/${name}.yml`, 'utf8')));
+
+async function publish(
+  env: Record<string, string>,
+  onNpm: boolean,
+): Promise<{ status: number | null; output: string }> {
+  const { jobs } = await workflowOf('release');
+  const script = jobs.npm?.steps?.find((step) => step['working-directory'] === 'npm')?.run ?? 'exit 99';
+  const bin = await mkdtemp(join(tmpdir(), 'desk-npm-'));
+  try {
+    const answer = `[ "$1" = view ] && exit ${onNpm ? 0 : 1}\necho "npm $*"`;
+    await writeFile(join(bin, 'npm'), `#!/bin/sh\n${answer}\n`);
+    await chmod(join(bin, 'npm'), 0o755);
+    const run = spawnSync('sh', ['-e', '-c', script], {
+      env: { PATH: `${bin}:/usr/bin:/bin`, NUMBER: '1.2.3', NODE_AUTH_TOKEN: '', TRUSTED: '', ...env },
+      encoding: 'utf8',
+    });
+    return { status: run.status, output: `${run.stdout}${run.stderr}` };
+  } finally {
+    await rm(bin, { recursive: true, force: true });
+  }
+}
+
+describe('the workflows on GitHub', () => {
+  test.concurrent('check a commit on main once, in the run that may release it', async ({ expect }) => {
+    const [ci, release] = [await workflowOf('ci'), await workflowOf('release')];
+
+    expect(Object.keys(ci.on)).toEqual(['pull_request', 'workflow_call', 'workflow_dispatch']);
+    expect(Object.keys(release.on)).toContain('push');
+    expect(Object.values(release.jobs).filter((job) => job.uses === './.github/workflows/ci.yml')).toHaveLength(1);
+  });
+
+  test.concurrent.for([
+    ['a token', { NODE_AUTH_TOKEN: 'npm_x' }, false, 'npm publish --access public --provenance'],
+    ['a trusted publisher', { TRUSTED: 'true' }, false, 'npm publish --access public --provenance'],
+    ['neither, which is said', {}, false, '::warning::open-desk 1.2.3 is not on npm'],
+    ['a number that is on npm', { NODE_AUTH_TOKEN: 'npm_x' }, true, 'open-desk 1.2.3 is on npm already'],
+  ] as const)('publish the npm package with %s', async ([, env, onNpm, sentence], { expect }) => {
+    const { status, output } = await publish(env, onNpm);
+
+    expect(status).toBe(0);
+    expect(output).toContain(sentence);
+    expect(output.trim().split('\n')).toHaveLength(1);
   });
 });
 
