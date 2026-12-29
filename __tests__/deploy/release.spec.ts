@@ -122,19 +122,17 @@ const Workflow = z.object({
 const workflowOf = async (name: string) =>
   Workflow.parse(parse(await readFile(`.github/workflows/${name}.yml`, 'utf8')));
 
-async function publish(
-  env: Record<string, string>,
-  onNpm: boolean,
-): Promise<{ status: number | null; output: string }> {
+async function publish(onNpm: readonly string[]): Promise<{ status: number | null; output: string }> {
   const { jobs } = await workflowOf('release');
   const script = jobs.npm?.steps?.find((step) => step['working-directory'] === 'npm')?.run ?? 'exit 99';
   const bin = await mkdtemp(join(tmpdir(), 'desk-npm-'));
   try {
-    const answer = `[ "$1" = view ] && exit ${onNpm ? 0 : 1}\necho "npm $*"`;
+    const known = onNpm.map((name) => `[ "$2" = '${name}' ] && exit 0`).join('\n');
+    const answer = `if [ "$1" = view ]; then\n${known}\nexit 1\nfi\necho "npm $*"`;
     await writeFile(join(bin, 'npm'), `#!/bin/sh\n${answer}\n`);
     await chmod(join(bin, 'npm'), 0o755);
     const run = spawnSync('sh', ['-e', '-c', script], {
-      env: { PATH: `${bin}:/usr/bin:/bin`, NUMBER: '1.2.3', NODE_AUTH_TOKEN: '', TRUSTED: '', ...env },
+      env: { PATH: `${bin}:/usr/bin:/bin`, NUMBER: '1.2.3' },
       encoding: 'utf8',
     });
     return { status: run.status, output: `${run.stdout}${run.stderr}` };
@@ -153,16 +151,22 @@ describe('the workflows on GitHub', () => {
   });
 
   test.concurrent.for([
-    ['a token', { NODE_AUTH_TOKEN: 'npm_x' }, false, 'npm publish --access public --provenance'],
-    ['a trusted publisher', { TRUSTED: 'true' }, false, 'npm publish --access public --provenance'],
-    ['neither, which is said', {}, false, '::warning::open-desk 1.2.3 is not on npm'],
-    ['a number that is on npm', { NODE_AUTH_TOKEN: 'npm_x' }, true, 'open-desk 1.2.3 is on npm already'],
-  ] as const)('publish the npm package with %s', async ([, env, onNpm, sentence], { expect }) => {
-    const { status, output } = await publish(env, onNpm);
+    ['a new number of a package that is there', ['open-desk'], 'npm publish --access public'],
+    ['a number that is there', ['open-desk', 'open-desk@1.2.3'], 'open-desk 1.2.3 is on npm already'],
+    ['a package that is not there', [], '::warning::open-desk is not on npm yet'],
+  ] as const)('answer %s on npm', async ([, onNpm, sentence], { expect }) => {
+    const { status, output } = await publish(onNpm);
 
     expect(status).toBe(0);
     expect(output).toContain(sentence);
     expect(output.trim().split('\n')).toHaveLength(1);
+  });
+
+  test.concurrent('publish to npm without a stored secret', async ({ expect }) => {
+    const release = await readFile('.github/workflows/release.yml', 'utf8');
+
+    expect(release).not.toMatch(/NPM_TOKEN|NODE_AUTH_TOKEN/u);
+    expect(release).toMatch(/^ {2}npm:\n(?: {4}.*\n)*? {6}id-token: write$/mu);
   });
 });
 

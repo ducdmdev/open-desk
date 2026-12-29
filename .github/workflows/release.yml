@@ -123,16 +123,14 @@ jobs:
           registry-url: https://registry.npmjs.org
       - working-directory: npm
         env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
           NUMBER: ${{ needs.version.outputs.number }}
-          TRUSTED: ${{ vars.NPM_TRUSTED_PUBLISHING }}
         run: |
           if npm view "open-desk@$NUMBER" version >/dev/null 2>&1; then
             echo "open-desk $NUMBER is on npm already"
             exit 0
           fi
-          if [ -z "$NODE_AUTH_TOKEN" ] && [ "$TRUSTED" != true ]; then
-            echo "::warning::open-desk $NUMBER is not on npm: set the secret NPM_TOKEN, or publish from npmjs.com as a trusted publisher and set the variable NPM_TRUSTED_PUBLISHING to true"
+          if ! npm view open-desk version >/dev/null 2>&1; then
+            echo "::warning::open-desk is not on npm yet: publish its first version by hand, then make this workflow its trusted publisher"
             exit 0
           fi
-          npm publish --access public --provenance
+          npm publish --access public
